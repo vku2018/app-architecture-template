@@ -4,9 +4,9 @@ import com.example.orderservice.application.dtos.RegisterCommand;
 import com.example.orderservice.application.dtos.RegisterResult;
 import com.example.orderservice.domain.events.UserRegistered;
 import com.example.orderservice.domain.models.*;
-import com.example.orderservice.domain.ports.EventPublisher;
 import com.example.orderservice.domain.ports.PasswordHasher;
 import com.example.orderservice.domain.ports.UserRepository;
+import com.example.orderservice.infrastructure.persistence.OutboxEventWriter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
@@ -21,15 +21,15 @@ class RegisterUserUseCaseTest {
 
     UserRepository userRepository;
     PasswordHasher passwordHasher;
-    EventPublisher eventPublisher;
+    OutboxEventWriter outboxEventWriter;
     RegisterUserUseCaseImpl useCase;
 
     @BeforeEach
     void setUp() {
         userRepository = mock(UserRepository.class);
         passwordHasher = mock(PasswordHasher.class);
-        eventPublisher = mock(EventPublisher.class);
-        useCase = new RegisterUserUseCaseImpl(userRepository, passwordHasher, eventPublisher);
+        outboxEventWriter = mock(OutboxEventWriter.class);
+        useCase = new RegisterUserUseCaseImpl(userRepository, passwordHasher, outboxEventWriter);
     }
 
     @Test
@@ -45,7 +45,7 @@ class RegisterUserUseCaseTest {
         assertNotNull(result.userId());
         assertEquals("new@test.com", result.email());
         assertTrue(result.roles().contains(Role.USER));
-        verify(eventPublisher).publish(any(UserRegistered.class));
+        verify(outboxEventWriter).persist(any(String.class), any(String.class), any(UserRegistered.class));
     }
 
     @Test

@@ -4,10 +4,10 @@ import com.example.orderservice.application.dtos.LoginCommand;
 import com.example.orderservice.application.dtos.LoginResult;
 import com.example.orderservice.domain.events.UserLoggedIn;
 import com.example.orderservice.domain.models.*;
-import com.example.orderservice.domain.ports.EventPublisher;
 import com.example.orderservice.domain.ports.PasswordHasher;
 import com.example.orderservice.domain.ports.TokenGenerator;
 import com.example.orderservice.domain.ports.UserRepository;
+import com.example.orderservice.infrastructure.persistence.OutboxEventWriter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
@@ -24,7 +24,7 @@ class AuthenticateUserUseCaseTest {
     UserRepository userRepository;
     PasswordHasher passwordHasher;
     TokenGenerator tokenGenerator;
-    EventPublisher eventPublisher;
+    OutboxEventWriter outboxEventWriter;
     AuthenticateUserUseCaseImpl useCase;
 
     @BeforeEach
@@ -32,9 +32,9 @@ class AuthenticateUserUseCaseTest {
         userRepository = mock(UserRepository.class);
         passwordHasher = mock(PasswordHasher.class);
         tokenGenerator = mock(TokenGenerator.class);
-        eventPublisher = mock(EventPublisher.class);
+        outboxEventWriter = mock(OutboxEventWriter.class);
         useCase = new AuthenticateUserUseCaseImpl(
-            userRepository, passwordHasher, tokenGenerator, eventPublisher
+            userRepository, passwordHasher, tokenGenerator, outboxEventWriter
         );
     }
 
@@ -56,7 +56,7 @@ class AuthenticateUserUseCaseTest {
         assertEquals("refresh_token", result.refreshToken());
         assertEquals("Bearer", result.tokenType());
         assertTrue(result.roles().contains(Role.USER));
-        verify(eventPublisher).publish(any(UserLoggedIn.class));
+        verify(outboxEventWriter).persist(any(String.class), any(String.class), any(UserLoggedIn.class));
     }
 
     @Test
