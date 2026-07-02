@@ -7,6 +7,7 @@ import { ScheduleModule } from "@nestjs/schedule";
 import { TypeOrmModule } from "@nestjs/typeorm";
 
 import { OrderApplicationService } from "./application/services/order.application-service";
+import { IdempotencyPort } from "./domain/ports/idempotency.port";
 import { AuthenticateUserUseCaseImpl } from "./application/usecases/authenticate-user.use-case.impl";
 import { GetCurrentUserUseCaseImpl } from "./application/usecases/get-current-user.use-case.impl";
 import { GetOrderUseCaseImpl } from "./application/usecases/get-order.use-case.impl";
@@ -25,6 +26,8 @@ import { OrderItemEntity } from "./infrastructure/persistence/order-item.entity"
 import { OrderEntity } from "./infrastructure/persistence/order.entity";
 import { OrderTypeOrmRepository } from "./infrastructure/persistence/order.typeorm-repository";
 import { OutboxEvent } from "./infrastructure/persistence/outbox-event.entity";
+import { IdempotencyKeyEntity } from "./infrastructure/persistence/idempotency-key.entity";
+import { TypeOrmIdempotencyAdapter } from "./infrastructure/persistence/idempotency.adapter";
 import { SeedDataService } from "./infrastructure/persistence/seed-data.service";
 import { User } from "./infrastructure/persistence/user.entity";
 import { UserTypeOrmRepository } from "./infrastructure/persistence/user.typeorm-repository";
@@ -45,7 +48,7 @@ import { JwtTokenService } from "./infrastructure/security/jwt-token.service";
         autoLoadEntities: true,
       }),
     }),
-    TypeOrmModule.forFeature([OrderEntity, OrderItemEntity, OutboxEvent, User]),
+    TypeOrmModule.forFeature([OrderEntity, OrderItemEntity, OutboxEvent, User, IdempotencyKeyEntity]),
     ScheduleModule.forRoot(),
     EventEmitterModule.forRoot(),
     PassportModule.register({ defaultStrategy: "jwt" }),
@@ -80,6 +83,11 @@ import { JwtTokenService } from "./infrastructure/security/jwt-token.service";
     {
       provide: "IEventPublisher",
       useClass: EventEmitterPublisherAdapter,
+    },
+    // Idempotency (ADR-04)
+    {
+      provide: IdempotencyPort,
+      useClass: TypeOrmIdempotencyAdapter,
     },
     // Use Cases
     {
