@@ -193,16 +193,16 @@ architecture_rules:
 
   - id: REACT-STATE-PATTERN
     name: "Proper state management"
-    description: "Zustand (global), useState (local); no prop drilling"
-    rationale: "Prop drilling creates tight coupling between distant components. Global state (Zustand/Pinia) decouples producers from consumers."
+    description: "Redux Toolkit (global), useState (local); no prop drilling"
+    rationale: "Prop drilling creates tight coupling between distant components. Global state (Redux Toolkit/Pinia) decouples producers from consumers."
     severity: error
     stacks: [reactjs, quasar]
     enforced_by: dependency-cruiser / code review
 
   - id: REACT-UI-PATTERN
-    name: "Ant Design over custom CSS"
-    description: "Prefer AntD components over bespoke styling"
-    rationale: "Custom CSS fragments the design system and makes accessibility audits impossible. AntD provides tested, accessible, themeable components."
+    name: "Tailwind CSS over custom CSS"
+    description: "Prefer Tailwind utility classes over bespoke styling"
+    rationale: "Custom CSS fragments the design system and makes consistency hard to maintain. Tailwind provides a constrained, themeable utility-first approach."
     severity: warning
     stacks: [reactjs]
     enforced_by: code review

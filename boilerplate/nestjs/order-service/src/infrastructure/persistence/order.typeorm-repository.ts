@@ -34,14 +34,19 @@ export class OrderTypeOrmRepository implements OrderRepositoryPort {
     skip?: number;
     take?: number;
     sort?: { field: string; direction: "ASC" | "DESC" };
+    status?: import("@domain/models/order-status.enum").OrderStatus;
   }): Promise<Order[]> {
-    const { skip, take, sort } = options || {};
+    const { skip, take, sort, status } = options || {};
     const findOptions: any = {
       skip,
       take,
       relations: ["items"],
       where: { deletedAt: IsNull() },
     };
+
+    if (status) {
+      findOptions.where.status = status;
+    }
 
     if (sort) {
       findOptions.order = { [sort.field]: sort.direction };

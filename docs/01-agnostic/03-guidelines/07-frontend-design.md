@@ -32,10 +32,13 @@ Deciding where to place a component is the most common source of architectural d
 
 ## 2. Design Token Implementation Flow
 
+> **⚠️ Planned Feature:** Design tokens are recommended but not yet implemented in the boilerplate.
+> This section documents the intended pattern for future implementation.
+
 Tokens are the bridge between design and code. We use a **JSON-First** approach.
 
-### 🛠️ The Token Pipeline
-`tokens.json` $\rightarrow$ `Build Script (Node.js)` $\rightarrow$ `CSS Variables / Theme Provider`
+### 🛠️ The Token Pipeline (Planned)
+`tokens.json` → `Build Script (Node.js)` → `CSS Variables / Theme Provider`
 
 ### Example `tokens.json`
 ```json
@@ -55,11 +58,14 @@ Tokens are the bridge between design and code. We use a **JSON-First** approach.
 }
 ```
 
-### Mapping to Platforms
+### Mapping to Platforms (Planned)
 - **Quasar/Vue**: The build script generates a `variables.scss` file:
   `--q-primary: #3B82F6; --spacing-small: 8px;`
-- **React/AntD**: The script generates a TypeScript theme object:
-  `const theme = { colorPrimary: '#3B82F6', spacingSmall: '8px' };`
+- **React/Tailwind**: The script generates a `tailwind.config.js` extension:
+  `module.exports = { theme: { extend: { colors: { primary: '#3B82F6' } } } }`
+
+> **Note:** ReactJS boilerplate currently uses **Tailwind CSS** directly without a token pipeline.
+> Ant Design is not used in the boilerplate.
 
 ---
 
@@ -96,7 +102,7 @@ Instead of writing `axios.get('/orders')` and manually casting the result, use g
 ```typescript
 // ❌ BAD: Manual casting
 const res = await axios.get('/api/v1/orders');
-const data = res.data as Order[]; 
+const data = res.data as Order[];
 
 // ✅ GOOD: Type-safe client
 import { components } from './api-types';

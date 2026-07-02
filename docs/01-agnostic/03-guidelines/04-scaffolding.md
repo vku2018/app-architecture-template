@@ -77,109 +77,32 @@ service-name/
 ### Implementation Sequence (The "Golden Path")
 `Domain Entity` $\rightarrow$ `Repository Port` $\rightarrow$ `Use Case` $\rightarrow$ `Infrastructure Adapter` $\rightarrow$ `Controller` $\rightarrow$ `E2E Test`
 
-## 🤖 Automated Scaffolding with Yeoman Generators
+## 🤖 Automated Scaffolding (Planned)
 
-For rapid feature scaffolding, use the Yeoman generators to create Clean Architecture-compliant boilerplate in seconds.
+> **⚠️ Not Yet Implemented:** Yeoman generators are planned for future implementation but are not currently available.
+> Use the **Manual Scaffolding Checklist** below for all feature work.
 
-### Installation
+The planned automated scaffolding will use Yeoman generators to create Clean Architecture-compliant boilerplate.
+This section documents the intended design for when generators are implemented.
 
-```bash
-# Install Yeoman globally
-npm install -g yo
+### Planned Generators
 
-# Navigate to generators directory and link
-cd generators
-npm install
-npm link
-```
+1. `clean-architecture:endpoint` - Full feature generator
+2. `clean-architecture:usecase` - Use case generator
+3. `clean-architecture:entity` - Domain entity generator
+4. `clean-architecture:migration` - Database migration generator
 
-### Available Generators
+**When implemented**, generators will:
+- Create domain entities and value objects
+- Generate use case interfaces and implementations
+- Scaffold REST controllers and repository adapters
+- Add unit and integration test templates
+- Generate database migrations
+- Update OpenAPI specifications
 
-#### 1. `clean-architecture:endpoint` - Full Feature Generator
+### When to Use Generators vs Manual (Future)
 
-Creates a complete API endpoint with all Clean Architecture layers:
-
-```bash
-yo clean-architecture:endpoint
-```
-
-**Prompts:**
-- Feature name (e.g., `CreateOrder`)
-- Stack selection (Java/Spring Boot or Python/FastAPI)
-- Endpoint type (POST/GET/PUT/PATCH/DELETE)
-- Domain events (Yes/No)
-- External API calls (Yes/No)
-- File uploads (Yes/No)
-- Add tests (Yes/No)
-- Add OpenAPI documentation (Yes/No)
-- Add database migration (Yes/No)
-
-**Generates:**
-- Domain layer: Entity, Value Objects, Repository port
-- Application layer: Use case interface + implementation, DTOs
-- Infrastructure layer: REST controller, Repository implementation
-- Tests: Unit + integration test templates
-- OpenAPI specification
-- Database migration (Flyway/Alembic)
-
-#### 2. `clean-architecture:usecase` - Use Case Generator
-
-Creates a single use case with interface and implementation:
-
-```bash
-yo clean-architecture:usecase
-```
-
-#### 3. `clean-architecture:entity` - Domain Entity Generator
-
-Creates domain entities and value objects without framework imports:
-
-```bash
-yo clean-architecture:entity
-```
-
-#### 4. `clean-architecture:migration` - Database Migration Generator
-
-Creates database migrations with rollback scripts:
-
-```bash
-yo clean-architecture:migration
-```
-
-### Example Workflow
-
-```bash
-# Generate a complete CreateOrder feature
-$ yo clean-architecture:endpoint
-
-? What is the feature name? CreateOrder
-? Select stack: Java
-? What type of endpoint? POST (Create resource)
-? Has domain events? Yes
-? Has external API calls? No
-? Add tests? Yes
-? Add OpenAPI documentation? Yes
-? Add migration? Yes
-
-✨ Creating feature: CreateOrder...
-  create boilerplate/java/src/main/java/com/example/domain/models/Order.java
-  create boilerplate/java/src/main/java/com/example/domain/ports/OrderRepository.java
-  create boilerplate/java/src/main/java/com/example/application/usecases/CreateOrderUseCase.java
-  create boilerplate/java/src/main/java/com/example/application/dtos/CreateOrderCommand.java
-  create boilerplate/java/src/main/java/com/example/infrastructure/api/OrderController.java
-  create boilerplate/java/src/main/resources/db/migration/V20240101120000__create_order.sql
-
-✅ Feature scaffolded successfully!
-📝 Next steps:
-  1. Review generated files
-  2. Implement business logic in use case
-  3. Run: mvn test
-  4. Commit with architecture evidence
-```
-
-### When to Use Generators vs Manual Scaffolding
-
-**Use Generators When:**
+**Use Generators When (once available):**
 - Creating standard CRUD features
 - Onboarding new developers
 - Need rapid prototyping
@@ -190,30 +113,9 @@ $ yo clean-architecture:endpoint
 - Non-standard patterns (Saga orchestrators, complex event flows)
 - Refactoring existing features
 - Learning the architecture deeply
+- **Generators not yet available (current state)**
 
-### Generator Templates
-
-All generators use EJS templates located in `generators/*/templates/`. Templates can be customized to match your specific patterns:
-
-- **Java Templates**: Spring Boot 3.4+ annotations, Lombok in infrastructure only, constructor injection
-- **Python Templates**: FastAPI routers, SQLAlchemy models, Pydantic DTOs, pytest fixtures
-
-### Testing Generators
-
-```bash
-cd generators
-npm test
-```
-
-### Publishing Custom Generators
-
-To publish to npm:
-
-```bash
-cd generators
-npm version patch  # or minor/major
-npm publish --scope @your-org
-```
+---
 
 ## 📋 Manual Scaffolding Checklist
 

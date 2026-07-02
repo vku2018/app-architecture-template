@@ -36,6 +36,7 @@ export const LoginPage: React.FC = () => {
               id="email"
               type="email"
               autoComplete="email"
+              data-testid="login-email"
               aria-invalid={touched.email && !!errors.email}
               aria-describedby={touched.email && errors.email ? 'email-error' : undefined}
               className={`input ${touched.email && errors.email ? 'border-red-300 focus:border-red-500 focus:ring-red-500' : ''}`}
@@ -59,6 +60,7 @@ export const LoginPage: React.FC = () => {
               id="password"
               type="password"
               autoComplete="current-password"
+              data-testid="login-password"
               aria-invalid={touched.password && !!errors.password}
               aria-describedby={touched.password && errors.password ? 'password-error' : undefined}
               className={`input ${touched.password && errors.password ? 'border-red-300 focus:border-red-500 focus:ring-red-500' : ''}`}
@@ -78,6 +80,7 @@ export const LoginPage: React.FC = () => {
             type="submit"
             disabled={isLoading || !isValid}
             aria-busy={isLoading}
+            data-testid="login-submit"
             className="btn-primary w-full"
           >
             {isLoading ? 'Signing in…' : 'Sign in'}
@@ -91,15 +94,17 @@ export const LoginPage: React.FC = () => {
           </Link>
         </p>
 
-        <div className="mt-6 p-3 rounded-lg bg-blue-50 text-blue-700 text-sm">
-          <p className="font-semibold mb-1">Test credentials</p>
-          <p>
-            Email: <code className="font-mono bg-blue-100 px-1 rounded">demo@example.com</code>
-          </p>
-          <p>
-            Password: <code className="font-mono bg-blue-100 px-1 rounded">DemoPass1!</code>
-          </p>
-        </div>
+        {import.meta.env.DEV && (
+          <div className="mt-6 p-3 rounded-lg bg-blue-50 text-blue-700 text-sm">
+            <p className="font-semibold mb-1">Test credentials</p>
+            <p>
+              Email: <code className="font-mono bg-blue-100 px-1 rounded">demo@example.com</code>
+            </p>
+            <p>
+              Password: <code className="font-mono bg-blue-100 px-1 rounded">DemoPass1!</code>
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

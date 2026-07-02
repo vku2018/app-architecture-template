@@ -1,6 +1,7 @@
 // domain/ports/order-repository.port.ts
 import { OrderId } from "../models/order-id.value-object";
 import { Order } from "../models/order.aggregate";
+import { OrderStatus } from "../models/order-status.enum";
 
 export interface OrderRepositoryPort {
   save(order: Order): Promise<void>;
@@ -9,6 +10,7 @@ export interface OrderRepositoryPort {
     skip?: number;
     take?: number;
     sort?: { field: string; direction: "ASC" | "DESC" };
+    status?: OrderStatus;
   }): Promise<Order[]>;
   countAll(): Promise<number>;
 }

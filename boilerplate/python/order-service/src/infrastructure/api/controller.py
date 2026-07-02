@@ -107,29 +107,18 @@ def list_orders(
     repo=Depends(get_order_repository),
     user_id: str = Depends(get_current_user),
 ) -> PaginatedOrdersResponse:
-    """List all orders with pagination, filtering, and sorting."""
-    all_orders = repo.find_all()
+    """List orders with DB-level pagination, filtering, and sorting."""
+    sort_by = sort if sort else "created_at"
 
-    # Filter by status
-    if status:
-        all_orders = [o for o in all_orders if o.status == status]
+    orders = repo.find_all(
+        status=status,
+        page=page,
+        size=size,
+        sort_by=sort_by,
+        direction=direction
+    )
 
-    # Sort
-    if sort:
-        reverse = direction.upper() == "DESC"
-        if sort == "status":
-            all_orders = sorted(all_orders, key=lambda o: o.status, reverse=reverse)
-        elif sort == "totalAmount":
-            all_orders = sorted(all_orders, key=lambda o: o.total_amount(), reverse=reverse)
-        elif sort == "createdAt":
-            all_orders = sorted(all_orders, key=lambda o: o.created_at, reverse=reverse)
-        elif sort == "itemCount":
-            all_orders = sorted(all_orders, key=lambda o: len(o.items), reverse=reverse)
-
-    total = len(all_orders)
-    start = page * size
-    end = start + size
-    page_orders = all_orders[start:end]
+    total = repo.count(status=status)
 
     content = [
         OrderListItemResponse(
@@ -139,7 +128,7 @@ def list_orders(
             createdAt=o.created_at.isoformat(),
             itemCount=len(o.items),
         )
-        for o in page_orders
+        for o in orders
     ]
 
     total_pages = (total + size - 1) // size if total > 0 else 1
@@ -219,12 +208,13 @@ def delete_order(
     repo=Depends(get_order_repository),
     user_id: str = Depends(get_current_user),
 ) -> dict:
-    """Delete (soft-delete) an order."""
+    """Soft-delete an order by setting deleted_at timestamp."""
     from domain.order_id import OrderId
+    from datetime import datetime, timezone
     order = repo.find_by_id(OrderId.from_string(order_id))
     if not order:
         from fastapi import HTTPException
         raise HTTPException(status_code=404, detail="Order not found")
-    order.status = "CANCELLED"
+    order.deleted_at = datetime.now(timezone.utc)
     repo.save(order)
     return {"orderId": str(order.id.value), "deleted": True}

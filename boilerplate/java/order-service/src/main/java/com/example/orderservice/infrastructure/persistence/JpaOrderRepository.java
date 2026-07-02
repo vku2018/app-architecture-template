@@ -24,7 +24,8 @@ public class JpaOrderRepository implements OrderRepository {
         for (OrderItem item : order.getItems()) {
             itemEntities.add(new OrderItemEntity(
                 UUID.randomUUID(), null,
-                item.getProductId(), item.getQuantity(), item.getUnitPrice()
+                item.getProductId(), item.getQuantity(), item.getUnitPrice(),
+                0  // version (will be managed by JPA)
             ));
         }
         OrderEntity entity = new OrderEntity(
@@ -34,6 +35,7 @@ public class JpaOrderRepository implements OrderRepository {
             order.getConfirmedAt(),
             order.getDeletedAt(),
             order.getStatus(),
+            0,  // version (will be managed by JPA)
             itemEntities
         );
         for (OrderItemEntity i : entity.getItems()) {

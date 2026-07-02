@@ -24,6 +24,7 @@ export class ListOrdersUseCaseImpl implements IListOrdersUseCase {
     const orders = await this.orderRepository.findAll({
       skip: p * s,
       take: s,
+      status, // Pass status filter to repository
     });
     const total = await this.orderRepository.countAll();
 

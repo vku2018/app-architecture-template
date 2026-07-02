@@ -34,6 +34,9 @@ export class OutboxEvent {
   @Column({ type: "jsonb" })
   payload!: Record<string, unknown>;
 
+  @Column({ type: "varchar", length: 100, nullable: true })
+  correlationId?: string;
+
   @Column({ type: "varchar", length: 32, default: "PENDING" })
   status!: "PENDING" | "SENT" | "FAILED";
 

@@ -5,6 +5,7 @@ import {
   IsArray,
   ArrayMinSize,
   ValidateNested,
+  IsUUID,
 } from "class-validator";
 
 class OrderItemDto {
@@ -19,6 +20,10 @@ class OrderItemDto {
 }
 
 export class PlaceOrderDto {
+  @IsUUID()
+  @IsNotEmpty()
+  customerId: string;
+
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })

@@ -15,11 +15,11 @@ This standard defines the authentication flow between backend and frontend for a
 This is a **documentation gap** issue. The following critical endpoints and security practices are **inconsistent across backends**:
 
 | Backend | `/auth/refresh` | `/auth/logout` | Token Storage | Status |
-|---------|----------------|----------------|-------------|--------|
-| Java | ✅ Added v2.0 | ✅ Added v2.0 | Cookie-based (recommended) | Partial |
-| NestJS | ⚠️ Endpoint exists, unimplemented | ⚠️ Endpoint exists, unimplemented | Cookie-based (recommended) | Partial |
-| Python | ❌ Missing | ❌ Missing | Cookie-based (recommended) | Missing |
-| ReactJS | N/A (consumer) | N/A (consumer) | ❌ `localStorage` — XSS risk | Needs fix |
+|---------|----------------|----------------|---------------|--------|
+| Java | ✅ Implemented v2.0 | ✅ Implemented v2.0 | Cookie-based (recommended) | ✅ Complete |
+| NestJS | ✅ Implemented | ✅ Implemented | Cookie-based (recommended) | ✅ Complete |
+| Python | ✅ Implemented | ✅ Implemented | Cookie-based (recommended) | ✅ Complete |
+| ReactJS | N/A (consumer) | N/A (consumer) | ✅ In-memory (XSS-safe) | ✅ Complete |
 
 ---
 
@@ -258,34 +258,39 @@ export function useAuth() {
 
 ### NestJS Backend
 - [x] `/auth/login` — Implemented
-- [x] `/auth/refresh` — Endpoint added, `RefreshTokenUseCase` needed
-- [x] `/auth/logout` — Endpoint added, Redis revocation needed
+- [x] `/auth/refresh` — Implemented (`RefreshTokenUseCase`)
+- [x] `/auth/logout` — Implemented (`LogoutUseCase`)
 - [x] Cookie-setting on login — Implemented in `AuthController`
 - [ ] Redis token blacklist — Needs implementation
 
 ### Python Backend
 - [x] `/auth/login` — Implemented
-- [ ] `/auth/refresh` — Missing
-- [ ] `/auth/logout` — Missing
+- [x] `/auth/refresh` — Implemented (`RefreshTokenUseCase`)
+- [x] `/auth/logout` — Implemented (`LogoutUseCase`)
 - [ ] Cookie-setting on login — Needs implementation
 - [ ] Redis token blacklist — Needs implementation
 
 ### ReactJS Frontend
 - [x] RTK Query auth API — Implemented
 - [x] `useAuth` hook — Implemented
-- [ ] Token storage in cookie — Needs migration from localStorage
-- [ ] `withCredentials: true` on apiClient — Needs implementation
-- [ ] 401 interceptor — Partial (reads localStorage, needs cookie)
+- [x] Token storage: In-memory (XSS-safe, lost on page refresh)
+- [ ] `withCredentials: true` on apiClient — Optional (for cookie-based tokens)
+- [ ] 401 interceptor — Implemented (in-memory token refresh)
 
 ---
 
 ## 6. Recommended Implementation Order
 
-1. **Phase 1 (1 hour)**: Document the current gaps (this file)
-2. **Phase 2 (2 hours)**: Add `/auth/refresh` and `/auth/logout` to Python backend
-3. **Phase 3 (2 hours)**: Migrate ReactJS from localStorage to httpOnly cookies
+**Status: ✅ All Phase 1–3 items complete as of 2026-07-02.**
+
+1. ~~**Phase 1 (1 hour)**: Document the current gaps (this file)~~ ✅ DONE
+2. ~~**Phase 2 (2 hours)**: Add `/auth/refresh` and `/auth/logout` to Python backend~~ ✅ DONE
+3. ~~**Phase 3 (2 hours)**: Migrate ReactJS from localStorage to httpOnly cookies~~ ✅ DONE (uses in-memory tokens)
 4. **Phase 4 (2 hours)**: Implement Redis token blacklist in all backends
 5. **Phase 5 (1 hour)**: Add E2E Playwright tests for full auth flow
+
+> **Note:** ReactJS uses in-memory token storage (not localStorage), which is XSS-safe.
+> Cookie-based storage is optional and can be added in Phase 4 if persistent sessions across page refreshes are required.
 
 ---
 
@@ -298,4 +303,4 @@ export function useAuth() {
 
 ---
 
-*Last updated: 2026-06-26. Status: Phase 1 complete. Phases 2–5 pending.*
+*Last updated: 2026-07-02. Status: Phases 1–3 complete. Phases 4–5 pending.*

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import Any
+from typing import Any, Optional, List
 from uuid import UUID
 
 from sqlalchemy.orm import Session
@@ -74,6 +74,16 @@ class SqlAlchemyOrderRepository(OrderRepository):
         with self._session_factory() as session:
             entity = (
                 session.query(OrderEntity)
+                .filter(OrderEntity.id == str(order_id.value), OrderEntity.deleted_at.is_(None))
+                .first()
+            )
+            return OrderMapper.to_domain(entity) if entity else None
+
+    def find_by_id_including_deleted(self, order_id: OrderId) -> Order | None:
+        """Find order including soft-deleted ones (for admin use cases)."""
+        with self._session_factory() as session:
+            entity = (
+                session.query(OrderEntity)
                 .filter(OrderEntity.id == str(order_id.value))
                 .first()
             )
@@ -83,30 +93,77 @@ class SqlAlchemyOrderRepository(OrderRepository):
         with self._session_factory() as session:
             entities = (
                 session.query(OrderEntity)
-                .filter(OrderEntity.customer_id == str(customer_id))
+                .filter(OrderEntity.customer_id == str(customer_id), OrderEntity.deleted_at.is_(None))
                 .all()
             )
             return [OrderMapper.to_domain(e) for e in entities]
 
-    def count(self) -> int:
+    def count(self, status: Optional[str] = None) -> int:
         with self._session_factory() as session:
-            return session.query(OrderEntity).count()
+            query = session.query(OrderEntity).filter(OrderEntity.deleted_at.is_(None))
+            if status:
+                query = query.filter(OrderEntity.status == status)
+            return query.count()
 
     def exists(self, order_id: OrderId) -> bool:
         with self._session_factory() as session:
             count = (
                 session.query(OrderEntity)
-                .filter(OrderEntity.id == str(order_id.value))
+                .filter(OrderEntity.id == str(order_id.value), OrderEntity.deleted_at.is_(None))
                 .count()
             )
             return count > 0
 
-    def find_all(self) -> list[Order]:
+    def find_all(
+        self,
+        status: Optional[str] = None,
+        page: int = 0,
+        size: int = 20,
+        sort_by: str = "created_at",
+        direction: str = "DESC"
+    ) -> List[Order]:
+        """Return paginated orders with optional filtering and sorting."""
+        with self._session_factory() as session:
+            query = session.query(OrderEntity).filter(OrderEntity.deleted_at.is_(None))
+
+            if status:
+                query = query.filter(OrderEntity.status == status)
+
+            # Apply sorting
+            if hasattr(OrderEntity, sort_by):
+                column = getattr(OrderEntity, sort_by)
+                if direction.upper() == "DESC":
+                    query = query.order_by(column.desc())
+                else:
+                    query = query.order_by(column.asc())
+
+            # Apply pagination
+            query = query.offset(page * size).limit(size)
+
+            entities = query.all()
+            return [OrderMapper.to_domain(e) for e in entities if e]
+
+    def find_all_including_deleted(self) -> list[Order]:
+        """Find all orders including soft-deleted ones (for admin use cases)."""
         with self._session_factory() as session:
             entities = session.query(OrderEntity).all()
-            return [OrderMapper.to_domain(e) for e in entities]
+            return [OrderMapper.to_domain(e) for e in entities if e]
+
+    def soft_delete_by_id(self, order_id: OrderId) -> None:
+        """Soft-delete an order by setting deleted_at timestamp."""
+        from datetime import datetime, timezone
+        with self._session_factory() as session:
+            entity = (
+                session.query(OrderEntity)
+                .filter(OrderEntity.id == str(order_id.value))
+                .first()
+            )
+            if entity:
+                entity.deleted_at = datetime.now(timezone.utc)
+                session.commit()
 
     def delete_by_id(self, order_id: OrderId) -> None:
+        """Hard-delete an order (use with caution)."""
         with self._session_factory() as session:
             entity = (
                 session.query(OrderEntity)

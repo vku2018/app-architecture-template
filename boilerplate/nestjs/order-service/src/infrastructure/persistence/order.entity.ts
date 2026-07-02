@@ -5,6 +5,7 @@ import {
   PrimaryColumn,
   CreateDateColumn,
   OneToMany,
+  VersionColumn,
 } from "typeorm";
 
 import { OrderItemEntity } from "./order-item.entity";
@@ -28,6 +29,9 @@ export class OrderEntity {
 
   @Column({ name: "deleted_at", type: "timestamptz", nullable: true })
   deletedAt: Date | null;
+
+  @VersionColumn({ name: "version", type: "int", default: 0 })
+  version: number;
 
   @OneToMany(() => OrderItemEntity, (item) => item.order, {
     cascade: true,

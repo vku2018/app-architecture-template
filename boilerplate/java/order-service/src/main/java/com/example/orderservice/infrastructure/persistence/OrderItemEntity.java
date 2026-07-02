@@ -24,4 +24,7 @@ public class OrderItemEntity {
     private UUID productId;
     private Integer quantity;
     private BigDecimal unitPrice;
+
+    @Version
+    private Integer version;
 }

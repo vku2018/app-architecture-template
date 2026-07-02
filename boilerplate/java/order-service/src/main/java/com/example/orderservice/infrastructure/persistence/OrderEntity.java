@@ -30,6 +30,9 @@ public class OrderEntity {
     @Column(name = "status", nullable = false)
     private OrderState status;
 
+    @Version
+    private Integer version;
+
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItemEntity> items;
 }

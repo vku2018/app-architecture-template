@@ -1,5 +1,5 @@
 // infrastructure/persistence/order-item.entity.ts
-import { Entity, Column, PrimaryColumn, ManyToOne, JoinColumn } from "typeorm";
+import { Entity, Column, PrimaryColumn, ManyToOne, JoinColumn, VersionColumn } from "typeorm";
 
 import { OrderEntity } from "./order.entity";
 
@@ -20,4 +20,7 @@ export class OrderItemEntity {
 
   @Column({ name: "unit_price", type: "decimal", precision: 19, scale: 4 })
   unitPrice: string;
+
+  @VersionColumn({ name: "version", type: "int", default: 0 })
+  version: number;
 }

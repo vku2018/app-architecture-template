@@ -12,15 +12,18 @@ import org.springframework.statemachine.config.StateMachineBuilder;
  * Spring Statemachine configuration for order lifecycle.
  *
  * Defines states and transitions mirroring the OrderState enum.
+ *
+ * IMPORTANT: Each call to orderStateMachineFactory creates a NEW state machine instance
+ * to avoid concurrency issues when multiple sagas execute in parallel.
  */
 @Configuration
 public class OrderStateMachineConfig {
 
     /**
-     * Build and configure the order state machine.
+     * Build and configure a NEW order state machine instance.
+     * Called by orderStateMachineFactory for each saga execution.
      */
-    @Bean
-    public StateMachine<OrderState, OrderEvent> orderStateMachine() throws Exception {
+    private StateMachine<OrderState, OrderEvent> buildStateMachine() throws Exception {
         StateMachineBuilder.Builder<OrderState, OrderEvent> builder = StateMachineBuilder.builder();
 
         builder.configureConfiguration()
@@ -68,10 +71,17 @@ public class OrderStateMachineConfig {
 
     /**
      * Factory bean for creating OrderStateMachine wrappers.
+     * Returns a NEW instance on each call to avoid concurrency issues.
      */
     @Bean
-    public java.util.function.Supplier<OrderStateMachine> orderStateMachineFactory(
-            StateMachine<OrderState, OrderEvent> stateMachine) {
-        return () -> new OrderStateMachine(stateMachine);
+    public java.util.function.Supplier<OrderStateMachine> orderStateMachineFactory() {
+        return () -> {
+            try {
+                StateMachine<OrderState, OrderEvent> sm = buildStateMachine();
+                return new OrderStateMachine(sm);
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to create state machine", e);
+            }
+        };
     }
 }

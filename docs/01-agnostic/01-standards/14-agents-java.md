@@ -31,11 +31,11 @@ order-service/
 ├── src/main/java/com/example/orderservice/
 │   ├── OrderServiceApplication.java          # Main entry point
 │   ├── domain/                               # Entities, value objects, events, repository ports
-│   │   ├── models/                          # Domain models (records, no Lombok)
+│   │   ├── models/                          # Domain models (immutable classes, no Lombok)
 │   │   ├── ports/                           # Repository interfaces (no implementation)
 │   │   └── services/                        # Domain services
 │   ├── application/                         # Use cases, DTOs, service interfaces
-│   │   ├── dtos/                            # Data Transfer Objects (records)
+│   │   ├── dtos/                            # Data Transfer Objects (records or immutable classes)
 │   │   ├── usecases/                        # Use case interfaces and implementations
 │   │   └── services/                        # Application services
 │   └── infrastructure/                      # Adapters: persistence, web, external APIs
@@ -68,7 +68,7 @@ order-service/
 | DTOs at every boundary | Never pass entities to UI or DB layers |
 | Pure Java in domain | No `null` — use `Optional` |
 | Financial precision | Use `BigDecimal` for money |
-| Value objects immutable | Use `record` (Java ≥16) |
+| Value objects immutable | Use `record` or immutable `class` with `final` fields |
 | Lombok: Infrastructure only | No Lombok in domain/DTOs |
 | Testcontainers: No H2 | Use PostgreSQL in tests |
 
@@ -122,7 +122,12 @@ DELETE /api/v1/orders/{id}      # Delete
 ### 6.1 Domain — Aggregate Root (Java Record — no Lombok)
 
 ```java
-public record Order(OrderId id, List<OrderItem> items, OrderStatus status) {
+public class Order {
+    private final OrderId id;
+    private final List<OrderItem> items;
+    private final OrderStatus status;
+    // Constructor, getters, domain methods
+}
     public Order confirm() {
         if (status != OrderStatus.PENDING) {
             throw new IllegalStateException("Only pending orders can be confirmed");
@@ -136,7 +141,10 @@ public record Order(OrderId id, List<OrderItem> items, OrderStatus status) {
 
 ```java
 @ValueObject
-public record OrderId(String value) {
+public class OrderId {
+    private final String value;
+    // Constructor, getter, equals, hashCode, toString
+}
     public OrderId {
         if (value == null || value.isBlank()) {
             throw new InvalidOrderException("Order ID cannot be null or empty");
@@ -333,14 +341,14 @@ find boilerplate/java/order-service/src/main/java/domain \
 - [ ] No `javax.persistence.*` imports
 - [ ] No `@Entity`, `@Repository`, `@Service` annotations
 - [ ] No Lombok (`@Data`, `@Builder`, etc.)
-- [ ] Pure Java records/classes only
+- [ ] Pure Java records or immutable classes only
 - [ ] No `null` — using `Optional`
 
 ### Application Layer
 
 - [ ] No `@RestController` imports
 - [ ] Use case interfaces separate from implementations
-- [ ] DTOs as records (no Lombok)
+- [ ] DTOs as records or immutable classes (no Lombok)
 - [ ] Constructor injection only (no field injection)
 
 ### Infrastructure Layer

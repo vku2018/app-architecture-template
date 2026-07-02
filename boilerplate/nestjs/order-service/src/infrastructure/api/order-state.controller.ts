@@ -11,7 +11,6 @@ import {
 import { OrderEvent } from "@domain/models/order-event.enum";
 import { OrderId } from "@domain/models/order-id.value-object";
 import { OrderRepositoryPort } from "@domain/ports/order-repository.port";
-import { OrderStateMachine } from "@domain/services/order-state-machine.service";
 
 import { SecurityAuditLogger } from "@infrastructure/logging/security-audit-logger.service";
 
@@ -34,7 +33,7 @@ export class OrderStateController {
     }
     return {
       state: order.status,
-      allowedEvents: OrderStateMachine.getAllowedEvents(order.status as any),
+      allowedEvents: this.getAllowedEvents(order.status),
     };
   }
 
@@ -49,19 +48,57 @@ export class OrderStateController {
     }
 
     const event = eventStr as OrderEvent;
-    if (!OrderStateMachine.canTransition(order.status as any, event)) {
-      throw new BadRequestException(
-        `Cannot trigger ${eventStr} from state ${order.status}`,
-      );
-    }
+    const updatedOrder = this.applyEvent(order, event);
 
-    const newState = OrderStateMachine.transition(order.status as any, event);
-    (order as any).status = newState;
-
-    await this.orderRepo.save(order);
+    await this.orderRepo.save(updatedOrder);
 
     this.auditLogger.logSensitiveDataAccess("system", "order-state", orderId);
 
-    return { state: newState };
+    return { state: updatedOrder.status };
+  }
+
+  /**
+   * Apply event to order using immutable aggregate methods.
+   * This ensures all state transitions go through domain validation.
+   */
+  private applyEvent(order: any, event: OrderEvent): any {
+    switch (event) {
+      case OrderEvent.CONFIRM_PAYMENT:
+        return order.confirm();
+      case OrderEvent.CANCEL_ORDER:
+        return order.cancel();
+      case OrderEvent.START_PROCESSING:
+        return order.startProcessing();
+      case OrderEvent.SHIP_ORDER:
+        return order.ship();
+      case OrderEvent.DELIVER_ORDER:
+        return order.deliver();
+      case OrderEvent.COMPLETE_ORDER:
+        return order.complete();
+      case OrderEvent.INITIATE_RETURN:
+        return order.initiateReturn();
+      case OrderEvent.PROCESS_REFUND:
+        return order.processRefund();
+      default:
+        throw new BadRequestException(`Unknown event: ${event}`);
+    }
+  }
+
+  /**
+   * Get allowed events for current state.
+   */
+  private getAllowedEvents(status: string): string[] {
+    const eventMap: Record<string, string[]> = {
+      PENDING: [OrderEvent.CONFIRM_PAYMENT, OrderEvent.CANCEL_ORDER],
+      CONFIRMED: [OrderEvent.START_PROCESSING, OrderEvent.CANCEL_ORDER],
+      PROCESSING: [OrderEvent.SHIP_ORDER, OrderEvent.CANCEL_ORDER],
+      SHIPPED: [OrderEvent.DELIVER_ORDER],
+      DELIVERED: [OrderEvent.COMPLETE_ORDER, OrderEvent.INITIATE_RETURN],
+      COMPLETED: [],
+      CANCELLED: [],
+      RETURNED: [OrderEvent.PROCESS_REFUND],
+      REFUNDED: [],
+    };
+    return eventMap[status] || [];
   }
 }

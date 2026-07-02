@@ -11,37 +11,37 @@ import { test, expect } from '@playwright/test';
 test.describe('Full-Stack Login Flow', () => {
   test('frontend login form renders against real backend', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#email')).toBeVisible({ timeout: 15000 });
-    await expect(page.locator('#password')).toBeVisible({ timeout: 15000 });
-    await expect(page.locator('button:has-text("Sign in")')).toBeVisible();
+    await expect(page.locator('[data-testid="login-email"]')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('[data-testid="login-password"]')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('[data-testid="login-submit"]')).toBeVisible();
   });
 
   test('valid credentials login → redirect to orders', async ({ page }) => {
     await page.goto('/');
-    await page.fill('#email', 'demo@example.com');
-    await page.fill('#password', 'DemoPass1!');
-    await page.click('button:has-text("Sign in")');
+    await page.locator('[data-testid="login-email"]').fill('demo@example.com');
+    await page.locator('[data-testid="login-password"]').fill('DemoPass1!');
+    await page.locator('[data-testid="login-submit"]').click();
     await page.waitForURL(/.*\/orders/, { timeout: 15000 });
     await expect(page.locator('h1:has-text("Orders")')).toBeVisible();
   });
 
   test('invalid credentials show error without crashing', async ({ page }) => {
     await page.goto('/');
-    await page.fill('#email', 'demo@example.com');
-    await page.fill('#password', 'WrongPass1!');
-    await page.click('button:has-text("Sign in")');
+    await page.locator('[data-testid="login-email"]').fill('demo@example.com');
+    await page.locator('[data-testid="login-password"]').fill('WrongPass1!');
+    await page.locator('[data-testid="login-submit"]').click();
     await expect(page.locator('text=Invalid email or password')).toBeVisible({ timeout: 10000 });
     // Ensure we stay on login page
-    await expect(page.locator('#email')).toBeVisible();
+    await expect(page.locator('[data-testid="login-email"]')).toBeVisible();
   });
 });
 
 test.describe('Full-Stack Order CRUD', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
-    await page.fill('#email', 'demo@example.com');
-    await page.fill('#password', 'DemoPass1!');
-    await page.click('button:has-text("Sign in")');
+    await page.locator('[data-testid="login-email"]').fill('demo@example.com');
+    await page.locator('[data-testid="login-password"]').fill('DemoPass1!');
+    await page.locator('[data-testid="login-submit"]').click();
     await page.waitForURL(/.*\/orders/, { timeout: 15000 });
   });
 

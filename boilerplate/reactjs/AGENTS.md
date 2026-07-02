@@ -21,8 +21,8 @@
 |------|-----------|----|
 | No `any` type | Every prop/function typed | TYPESCRIPT-STRICT-001 |
 | FC + hooks only | No class components | REACT-HOOKS-ONLY |
-| State: Zustand (global), `useState` (local) | No prop drilling | REACT-STATE-PATTERN |
-| Ant Design > custom CSS | Prefer AntD | REACT-UI-PATTERN |
+| State: Redux Toolkit (global), `useState` (local) | No prop drilling | REACT-STATE-PATTERN |
+| Tailwind CSS > custom CSS | Prefer Tailwind utilities | REACT-UI-PATTERN |
 | Business logic in hooks | No logic in `.tsx` render | REACT-BUSINESS-LOGIC |
 | dependency-cruiser zero violations | `npm run depcruise` | DDD-DEPENDENCY-CHECK |
 | Playwright-first E2E testing | No built-in browser automation without user escalation | PLAYWRIGHT-FIRST-POLICY |
@@ -31,17 +31,15 @@
 
 ```
 src/
-  app/      # Providers, router
+  app/      # Providers, router, store (Redux Toolkit)
   pages/    # Route containers
   features/ # Feature slices (model, ui, api)
   entities/ # Domain types
-  widgets/  # Composite UI blocks
-  shared/   # UI kit, utilities
-  types/    # Global TS types
+  shared/   # UI kit, utilities, lib, api
 tests/      # Vitest + Playwright
 ```
 
-Import order: entities ← shared; features ← entities + shared; widgets ← features + entities + shared; pages ← all; app ← all.
+Import order: entities ← shared; features ← entities + shared; pages ← all; app ← all.
 
 ## 3. SOP Queries
 

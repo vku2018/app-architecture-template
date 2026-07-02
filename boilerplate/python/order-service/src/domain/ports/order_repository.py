@@ -29,13 +29,20 @@ class OrderRepository(ABC):
         ...
 
     @abstractmethod
-    def find_all(self) -> List[Order]:
-        """Return all orders."""
+    def find_all(
+        self,
+        status: Optional[str] = None,
+        page: int = 0,
+        size: int = 20,
+        sort_by: str = "created_at",
+        direction: str = "DESC"
+    ) -> List[Order]:
+        """Return all orders with optional filtering, pagination, and sorting."""
         ...
 
     @abstractmethod
-    def count(self) -> int:
-        """Return total number of orders."""
+    def count(self, status: Optional[str] = None) -> int:
+        """Return total number of orders, optionally filtered by status."""
         ...
 
     @abstractmethod

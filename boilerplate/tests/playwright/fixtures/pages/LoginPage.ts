@@ -13,9 +13,9 @@ export class LoginPage extends BasePage {
 
   constructor(page: Page) {
     super(page, `${process.env.FRONTEND_URL || 'http://localhost:5173'}/login`);
-    this.usernameInput = page.getByPlaceholder('Username');
-    this.passwordInput = page.getByPlaceholder('Password', { exact: true });
-    this.signInButton = page.getByRole('button', { name: 'Sign In' });
+    this.usernameInput = page.locator('[data-testid="login-email"]');
+    this.passwordInput = page.locator('[data-testid="login-password"]');
+    this.signInButton = page.locator('[data-testid="login-submit"]');
     this.errorMessage = page.getByText('Invalid credentials');
   }
 
