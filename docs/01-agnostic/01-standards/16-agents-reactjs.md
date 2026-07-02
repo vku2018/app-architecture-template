@@ -14,7 +14,7 @@ owner: "@architecture-team"
 
 > **Note**: For backend API specifications and shared architecture principles, see the main [`AGENTS.md`](../../../AGENTS.md) at the project root.
 
-> Stack: **React 18 + TypeScript + Ant Design 5 + Vite + Zustand**
+> Stack: **React 18 + TypeScript + Tailwind CSS + Vite + Redux Toolkit**
 > Architecture: **Clean Architecture + Domain-Driven Design**
 
 ---
@@ -26,8 +26,8 @@ owner: "@architecture-team"
 - **No `any` type anywhere** - Every prop, function parameter, and variable must have an explicit type
 - **Functional components with hooks only** - No class components
 - **Zone of control** - Each component should have a clear responsibility boundary
-- **Ant Design > Custom CSS** - Prefer Ant Design components over custom CSS whenever possible
-- **State management via Zustand** - Use `zustand` for global state, local `useState` for component-local state
+- **Tailwind CSS > custom CSS** - Prefer Tailwind utility classes over custom CSS whenever possible
+- **State management via Redux Toolkit** - Use Redux Toolkit for global state, local `useState` for component-local state
 - **No side effects in render** - All side effects (API calls, subscriptions) should be in hooks or effects
 - **Immutable state updates** - Never mutate state directly; always return new references
 
@@ -49,14 +49,13 @@ owner: "@architecture-team"
 ```
 boilerplate/reactjs/
 ├── src/
-│   ├── components/          # Reusable UI components (presentational)
+│   ├── app/                 # Providers, router, store (Redux Toolkit)
 │   ├── pages/               # Route-level page components (container)
-│   ├── hooks/               # Custom React hooks (data fetching, state logic)
-│   ├── services/            # API clients and external service wrappers
-│   ├── store/               # Zustand state management
-│   ├── types/               # TypeScript interfaces and types (domain models)
-│   ├── utils/               # Pure utility functions
-│   └── styles/              # Global styles, themes, CSS
+│   ├── features/            # Feature slices (model, ui, api)
+│   ├── entities/            # Domain types
+│   ├── shared/              # UI kit, utilities, lib, api
+│   ├── styles/              # Global styles (Tailwind)
+│   └── tests/               # Vitest + Playwright
 ├── tests/                   # Unit tests (Vitest)
 ├── e2e/                     # End-to-end tests (Playwright)
 ├── storybook/               # Storybook configuration
@@ -72,41 +71,57 @@ The frontend follows Clean Architecture principles with these layer mappings:
 
 | Architecture Layer | Frontend Directory | Description |
 |-------------------|-------------------|-------------|
-| Domain | `types/` | Pure domain interfaces, value objects, models |
-| Application | `hooks/` | Business logic, use cases, state management |
-| Infrastructure | `services/` | API clients, external integrations, side effects |
-| Presentation | `components/`, `pages/` | UI components, route handlers |
+| Domain | `entities/` | Pure domain interfaces, value objects, models |
+| Application | `features/` | Business logic, use cases, state management (Redux slices) |
+| Infrastructure | `shared/api/` | API clients, external integrations, side effects |
+| Presentation | `pages/`, `shared/ui/` | UI components, route handlers |
 
 **Import Rules:**
-- `types/` - Pure, no dependencies on other layers
-- `hooks/` - Can import from `types/` and `store/`, but NOT from `services/` or `infrastructure/`
-- `services/` - Can import from `types/` only (no business logic)
-- `components/` - Can import from `types/`, `hooks/`, `services/` as needed
-- `pages/` - Can import from `components/`, `hooks/`, `services/`
+- `entities/` - Pure, no dependencies on other layers
+- `features/` - Can import from `entities/`, but NOT from `pages/`
+- `shared/api/` - Can import from `entities/` only (no business logic)
+- `pages/` - Can import from `features/`, `entities/`, `shared/`
+- `shared/ui/` - Can import from `entities/` only
 
 ### 1.5 State Management Pattern
 
-Use Zustand for global state with type-safe selectors:
+Use Redux Toolkit for global state with type-safe slices:
 
 ```typescript
-// store/useStore.ts
-interface AppState {
-  user: User | null;
+// features/orders/ordersSlice.ts
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { Order } from '@/entities/order/types';
+
+interface OrdersState {
+  items: Order[];
   loading: boolean;
-  setUser: (user: User | null) => void;
-  fetchUser: () => Promise<void>;
+  error: string | null;
 }
 
-const useStore = create<AppState>()((set) => ({
-  user: null,
+const initialState: OrdersState = {
+  items: [],
   loading: false,
-  setUser: (user) => set({ user }),
-  fetchUser: async () => {
-    set({ loading: true });
-    const user = await apiClient.get('/user');
-    set({ user, loading: false });
+  error: null,
+};
+
+const ordersSlice = createSlice({
+  name: 'orders',
+  initialState,
+  reducers: {
+    setOrders: (state, action: PayloadAction<Order[]>) => {
+      state.items = action.payload;
+    },
+    setLoading: (state, action: PayloadAction<boolean>) => {
+      state.loading = action.payload;
+    },
+    setError: (state, action: PayloadAction<string | null>) => {
+      state.error = action.payload;
+    },
   },
-}));
+});
+
+export const { setOrders, setLoading, setError } = ordersSlice.actions;
+export default ordersSlice.reducer;
 ```
 
 ---
@@ -155,10 +170,9 @@ export default useOrders;
 ### 2.2 Presentational Component
 
 ```typescript
-// components/OrderList.tsx
+// shared/ui/OrderList.tsx
 import React from 'react';
-import { Empty, Spin } from 'antd';
-import { Order } from '@src/types/Order';
+import { Order } from '@/entities/order/types';
 
 interface OrderListProps {
   orders: Order[];
@@ -167,12 +181,12 @@ interface OrderListProps {
 }
 
 const OrderList: React.FC<OrderListProps> = ({ orders, loading, error }) => {
-  if (error) return <ErrorMessage message={error.message} />;
-  if (loading) return <Spin size="large" />;
-  if (!orders.length) return <Empty description="No orders found" />;
+  if (error) return <div className="text-red-600">{error.message}</div>;
+  if (loading) return <div className="animate-pulse">Loading...</div>;
+  if (!orders.length) return <div className="text-gray-500">No orders found</div>;
 
   return (
-    <div>
+    <div className="space-y-4">
       {orders.map((order) => (
         <OrderItem key={order.id} order={order} />
       ))}
@@ -188,17 +202,19 @@ export default OrderList;
 ```typescript
 // pages/OrdersPage.tsx
 import React from 'react';
-import useOrders from '@src/hooks/useOrders';
-import OrderList from '@src/components/OrderList';
+import { useAppSelector, useAppDispatch } from '@/app/hooks';
+import { selectOrders, selectLoading, selectError } from '@/features/orders/selectors';
+import OrderList from '@/shared/ui/OrderList';
 
 const OrdersPage: React.FC = () => {
-  const { orders, loading, error, refresh } = useOrders();
+  const dispatch = useAppDispatch();
+  const orders = useAppSelector(selectOrders);
+  const loading = useAppSelector(selectLoading);
+  const error = useAppSelector(selectError);
 
   return (
-    <div>
-      <Header title="Orders">
-        <Button onClick={refresh}>Refresh</Button>
-      </Header>
+    <div className="p-6">
+      <h1 className="text-2xl font-bold mb-4">Orders</h1>
       <OrderList orders={orders} loading={loading} error={error} />
     </div>
   );
@@ -245,7 +261,7 @@ Before merging a PR, verify:
 - [ ] **State management** - Global state in `store/`, local in components
 - [ ] **Layer dependencies** - Import paths follow Clean Architecture
 - [ ] **Type safety** - All props have explicit interfaces
-- [ ] **Ant Design** - Using Ant Design components instead of custom styling
+- [ ] **Tailwind CSS** - Using Tailwind utility classes instead of custom CSS
 - [ ] **Hooks naming** - Custom hooks follow `use*` convention
 - [ ] **API services** - All network calls in `services/`, not in components/hooks
 - [ ] **Tests** - Unit tests pass, E2E tests pass
@@ -335,8 +351,8 @@ rename_symbol(symbol: "OldComponent", newName: "NewComponent")
 # Find frontend architecture patterns
 ctx_search(queries: ["feature-sliced design"], source: "frontend-boilerplate")
 ctx_search(queries: ["React Query useQuery pattern"])
-ctx_search(queries: ["Zustand state management"])
-ctx_search(queries: ["Ant Design table examples"])
+ctx_search(queries: ["Redux Toolkit slice pattern"])
+ctx_search(queries: ["Tailwind CSS utility classes"])
 ctx_search(queries: ["TypeScript strict mode rules"])
 ```
 
@@ -402,7 +418,7 @@ grep -r ": any" src/ && exit 1
 
 ### State Management
 
-- [ ] Global state in `store/` (Zustand)
+- [ ] Global state in Redux slices (`features/*/slice.ts`)
 - [ ] Local state in components (`useState`)
 - [ ] No business logic in components (moved to hooks)
 - [ ] Immutable state updates
@@ -417,7 +433,7 @@ grep -r ": any" src/ && exit 1
 
 ### UI/UX
 
-- [ ] Using Ant Design components (not custom CSS)
+- [ ] Using Tailwind utility classes (not custom CSS)
 - [ ] Responsive design considered
 - [ ] Accessibility (ARIA labels, keyboard navigation)
 - [ ] Loading states and error handling
