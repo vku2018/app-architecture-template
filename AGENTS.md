@@ -5,12 +5,26 @@
 
 ---
 
-## Boot Sequence (READ FIRST — 30 seconds)
+## 1. What Stack?
 
-1. Read `.agents.yml` → machine config (stack, rules, sources, skills)
-2. Read `boilerplate/<stack>/AGENTS.md` → per-stack commands, gates
-3. Run `./scripts/auto-index.sh` if `docs/.index.json` is stale
-4. **STOP.** Use `ctx_search` for everything else.
+This template is **polyglot** — it supports Java, Python, NestJS, ReactJS, and Quasar.  
+The agent MUST confirm the stack before proceeding with any stack-specific task.
+
+---
+
+## 1a. New Project — Required Clarifications
+
+**MANDATORY GATE:** If the task is to create a **new project, service, or repository** from this template, the agent MUST ask the user these 4 questions before any code exploration:
+
+| # | Question | Options / Format |
+|---|----------|----------------|
+| 1 | **Stack?** | `java` | `python` | `nestjs` | `reactjs` | `quasar` |
+| 2 | **Service name?** | Snake-case, e.g. `order-service` |
+| 3 | **Deployment mode?** | `standalone` (docker-compose only) or `fleet` (Traefik + Tailscale) |
+| 4 | **Primary feature?** | First endpoint/entity, e.g. `CreateOrder` |
+
+**Rule:** Do not proceed to §2 (Dispatch Table) until all 4 answers are received.  
+**Rationale:** The template is polyglot. Guessing the stack wastes time and produces wrong boilerplate.
 
 ---
 

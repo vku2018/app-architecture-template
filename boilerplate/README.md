@@ -6,6 +6,10 @@
 >
 > If you copy a file from here into your feature, it works. If it doesn't, the boilerplate is broken — report it, don't patch around it.
 
+## Creating a New Project
+
+See root [`AGENTS.md`](../AGENTS.md) §1a for the 4 required clarifications before scaffolding a new service from this template.
+
 ## For Developers (Junior → Senior)
 
 Before you write code in your feature branch:
