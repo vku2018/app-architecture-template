@@ -77,6 +77,8 @@ def create_app() -> FastAPI:
 
     from ..persistence import get_sessionmaker
     from ..logging.correlation_id_middleware import CorrelationIdMiddleware
+    from ..persistence.idempotency_adapter import SqlAlchemyIdempotencyAdapter
+    from ..api.idempotency_middleware import IdempotencyMiddleware
 
     session_factory = get_sessionmaker()
 
@@ -86,6 +88,11 @@ def create_app() -> FastAPI:
 
     # Add correlation ID middleware FIRST (must be before other middleware)
     app.add_middleware(CorrelationIdMiddleware)
+
+    # Add idempotency middleware (ADR-04)
+    session = next(session_factory())
+    idempotency_adapter = SqlAlchemyIdempotencyAdapter(session)
+    app.add_middleware(IdempotencyMiddleware, idempotency_port=idempotency_adapter)
 
     # Mount routers with prefix
     app.include_router(auth_router, prefix="/api/v1")
