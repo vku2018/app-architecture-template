@@ -36,7 +36,7 @@ app-architecture-template/
 ├── boilerplate/          # ← Copy these for your project
 │   ├── java/            # Spring Boot service
 │   ├── python/          # FastAPI service
-│   └── frontend/        # React + TypeScript
+│   └── reactjs/         # React + TypeScript + Tailwind + Redux
 ├── docs/                # Architecture docs
 └── docker-compose*.yml  # Deployment configs
 ```
@@ -125,13 +125,15 @@ tests/archunit/test_layers.py::test_application_layer_no_rest PASSED
 ```bash
 cd boilerplate/reactjs
 npm install
-npm run depcruise
+npm run lint
 ```
 
 **Expected output:**
 ```
-✔ No dependency violations found
+✔ No linting errors found
 ```
+
+**Note:** dependency-cruiser config is not yet configured in ReactJS boilerplate. Use `npm run lint` for now.
 
 ---
 

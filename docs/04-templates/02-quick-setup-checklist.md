@@ -37,7 +37,7 @@ Example: order, inventory, user
 
 ### Which frontend stack?
 ```
-[ ] ReactJS (React 18, TypeScript, Ant Design 5, Zustand, Vite)
+[ ] ReactJS (React 18, TypeScript, Tailwind CSS, Redux Toolkit, Vite)
 [ ] Quasar (Vue 3, TypeScript, Quasar 2, Pinia, Vite)
 [ ] None (API only)
 ```
@@ -251,17 +251,16 @@ ENABLE_MFA=[true/false]
 
 ### UI Framework Selection
 ```
-[ ] Ant Design 5 (React)
+[ ] Tailwind CSS (React)
 [ ] Quasar Framework (Vue 3)
 [ ] Material UI
-[ ] Tailwind CSS (custom)
+[ ] Custom CSS
 [ ] Other: [_________________]
 ```
 
 ### State Management
 ```
-[ ] Zustand (React)
-[ ] Redux Toolkit
+[ ] Redux Toolkit (React)
 [ ] Pinia (Vue)
 [ ] Context API only
 [ ] Other: [_________________]

@@ -90,20 +90,22 @@ mcp_serena_get_symbols_overview(
 
 ```python
 # Always load before starting work
-skill_view(name='architecture-compliance-check')
-skill_view(name='verification-before-completion')
-skill_view(name='test-driven-development')
+skill_view(name='agent-self-check')
+skill_view(name='cody-dev')
+skill_view(name='mcp-conventions')
 
 # Load based on your task
-skill_view(name='clean-architecture-feature-implementation')  # New feature
-skill_view(name='systematic-debugging')  # Bug fix
-skill_view(name='github-issue-workflow')  # Issue tracking
+skill_view(name='cody-python')    # Python tasks
+skill_view(name='cody-nodejs')    # NestJS/TypeScript tasks
+skill_view(name='cody-java')      # Java/Spring tasks
+skill_view(name='cody-reactjs')   # ReactJS tasks
+skill_view(name='playwright-skill')  # E2E testing
 ```
 
 **Why these matter:**
-- `architecture-compliance-check` — Ensures no forbidden imports
-- `verification-before-completion` — Mandates evidence before claiming done
-- `test-driven-development` — Enforces RED-GREEN-REFACTOR cycle
+- `agent-self-check` — Universal verification procedures
+- `cody-dev` — Standard issue workflow (READ → AGENTS.md → EXPLORE → PLAN → IMPLEMENT → TEST → VERIFY → CLOSE)
+- `mcp-conventions` — MCP server tool selection guidance
 
 ---
 
@@ -128,8 +130,8 @@ ctx_search(queries: ["repository pattern SQLAlchemy"], source: "python-boilerpla
 ctx_search(queries: ["dependency injection FastAPI"], source: "python-boilerplate")
 
 # Frontend
-ctx_search(queries: ["Zustand store pattern"], source: "frontend-boilerplate")
-ctx_search(queries: ["feature-sliced design"], source: "frontend-boilerplate")
+ctx_search(queries: ["Redux Toolkit store pattern"], source: "frontend-boilerplate")
+ctx_search(queries: ["Tailwind CSS components"], source: "frontend-boilerplate")
 ```
 
 ### Find SOPs
@@ -198,7 +200,7 @@ Architecture: lefthook run pre-commit PASSED
 | `architecture-docs` | All ADRs, standards, SOPs | `ctx_search(queries: ["Clean Architecture"])` |
 | `java-boilerplate` | Java patterns | `ctx_search(queries: ["use case"], source: "java-boilerplate")` |
 | `python-boilerplate` | Python patterns | `ctx_search(queries: ["repository"], source: "python-boilerplate")` |
-| `frontend-boilerplate` | React patterns | `ctx_search(queries: ["Zustand"], source: "frontend-boilerplate")` |
+| `frontend-boilerplate` | React patterns (Tailwind + Redux) | `ctx_search(queries: ["Redux Toolkit"], source: "frontend-boilerplate")` |
 | `compliance-scripts-full` | Enforcement scripts | `ctx_search(queries: ["pre-commit"])` |
 | `github-workflows` | CI/CD configs | `ctx_search(queries: ["architecture gate"])` |
 
@@ -215,6 +217,10 @@ python scripts/collect-architecture-metrics.py
 
 # Real-time monitoring
 python scripts/architecture-monitor.py
+
+# Frontend linting (ReactJS)
+cd boilerplate/reactjs
+npm run lint
 ```
 
 ### GitHub Issue Workflow

@@ -53,8 +53,8 @@ status: "active"
 **Select ONE:**
 
 - [ ] **ReactJS (React 18 + TypeScript)**
-  - [ ] Ant Design 5 components
-  - [ ] Zustand state management
+  - [ ] Tailwind CSS styling
+  - [ ] Redux Toolkit state management
   - [ ] Vite build tool
 
 - [ ] **Quasar (Vue 3 + TypeScript)**
