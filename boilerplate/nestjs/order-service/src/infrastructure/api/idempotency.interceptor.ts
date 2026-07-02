@@ -75,11 +75,11 @@ export class IdempotencyInterceptor implements NestInterceptor {
     }
 
     // Process request normally and cache response
-    const httpResponse = context.switchToHttp().getResponse();
+    const response = context.switchToHttp().getResponse();
     return next.handle().pipe(
       tap(async (data) => {
         // Cache successful responses (2xx, 3xx)
-        const statusCode = httpResponse?.statusCode || 200;
+        const statusCode = response?.statusCode || 200;
         if (statusCode >= 200 && statusCode < 400) {
           const record = createIdempotencyRecord(
             idempotencyKey,
