@@ -45,6 +45,8 @@
             label="Login"
             class="full-width q-mt-md"
             :style="buttonStyle"
+            :disabled="isEmpty || isSubmitting"
+            :loading="isSubmitting"
             data-testid="login-submit-button"
           />
         </q-form>
@@ -69,6 +71,7 @@ const usernameError = ref('')
 const passwordError = ref('')
 const generalError = ref('')
 const correlationId = ref('')
+const isSubmitting = ref(false)
 
 const isEmpty = computed(() => !username.value || !password.value)
 
@@ -108,17 +111,22 @@ async function handleSubmit() {
 
   if (hasError) return
 
-  const success = await auth.login(username.value, password.value)
-  if (success) {
-    router.push('/landing')
-  } else {
-    generalError.value = auth.error || 'Invalid username or password'
-    // Extract correlation ID from error message
-    const match = auth.error?.match(/\(Ref: (req_\w+)\)/)
-    if (match) {
-      correlationId.value = match[1]
+  isSubmitting.value = true
+  try {
+    const success = await auth.login(username.value, password.value)
+    if (success) {
+      router.push('/landing')
+    } else {
+      generalError.value = auth.error || 'Invalid username or password'
+      // Extract correlation ID from error message
+      const match = auth.error?.match(/\(Ref: (req_\w+)\)/)
+      if (match) {
+        correlationId.value = match[1]
+      }
+      password.value = ''
     }
-    password.value = ''
+  } finally {
+    isSubmitting.value = false
   }
 }
 </script>

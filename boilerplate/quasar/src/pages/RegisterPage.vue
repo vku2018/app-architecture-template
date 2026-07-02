@@ -56,6 +56,8 @@
             color="primary"
             label="Register"
             class="full-width q-mt-md"
+            :disabled="!username || !email || !password || isSubmitting"
+            :loading="isSubmitting"
             data-testid="register-submit-button"
           />
 
@@ -84,6 +86,7 @@ const usernameError = ref('')
 const emailError = ref('')
 const passwordError = ref('')
 const generalError = ref('')
+const isSubmitting = ref(false)
 
 function clearFieldError(field: string) {
   if (field === 'username') usernameError.value = ''
@@ -113,11 +116,16 @@ async function handleSubmit() {
 
   if (hasError) return
 
-  const success = await auth.register(username.value, email.value, password.value)
-  if (success) {
-    router.push('/')
-  } else {
-    generalError.value = auth.error || 'Registration failed'
+  isSubmitting.value = true
+  try {
+    const success = await auth.register(username.value, email.value, password.value)
+    if (success) {
+      router.push('/')
+    } else {
+      generalError.value = auth.error || 'Registration failed'
+    }
+  } finally {
+    isSubmitting.value = false
   }
 }
 </script>
