@@ -1,0 +1,120 @@
+/**
+ * Design Tokens CSS Custom Properties
+ * Auto-generated from tokens.json
+ * 
+ * Usage in Vue components:
+ *   - Color: `color: var(--color-text-primary)`
+ *   - Spacing: `padding: var(--spacing-md)`
+ *   - Typography: `font-size: var(--font-size-md)`
+ * 
+ * Standard §2: Design Tokens
+ */
+
+:root {
+  /* Global Colors */
+  --color-primary: #1976D2;
+  --color-secondary: #424242;
+  --color-accent: #9C27B0;
+  --color-positive: #21BA45;
+  --color-negative: #C10015;
+  --color-info: #31CCEC;
+  --color-warning: #F2C037;
+  --color-dark: #1D1D1D;
+  --color-light: #F5F5F5;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  /* Alias Colors - Semantic */
+  --color-text-primary: #1D1D1D;
+  --color-text-secondary: #757575;
+  --color-text-disabled: #9E9E9E;
+  --color-text-on-primary: #FFFFFF;
+  --color-text-on-negative: #FFFFFF;
+  
+  --color-bg-default: #F5F5F5;
+  --color-bg-paper: #FFFFFF;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-overlay: rgba(0, 0, 0, 0.5);
+  
+  --color-border-default: #E0E0E0;
+  --color-border-focus: #1976D2;
+  
+  --color-interactive-primary: #1976D2;
+  --color-interactive-primary-hover: #1565C0;
+  --color-interactive-negative: #C10015;
+  --color-interactive-negative-hover: #B71C1C;
+
+  /* Global Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+
+  /* Alias Spacing */
+  --spacing-card: 16px;
+  --spacing-input: 8px;
+  --spacing-button: 16px;
+  --spacing-section: 24px;
+
+  /* Typography */
+  --font-family-primary: "Roboto", -apple-system, sans-serif;
+  --font-family-monospace: "Roboto Mono", monospace;
+  
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-xxl: 32px;
+  --font-size-xxxl: 48px;
+  
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Breakpoints */
+  --breakpoint-xs: 0px;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 960px;
+  --breakpoint-lg: 1280px;
+  --breakpoint-xl: 1920px;
+
+  /* Elevation */
+  --elevation-none: none;
+  --elevation-sm: 0 1px 3px rgba(0,0,0,0.12);
+  --elevation-md: 0 3px 6px rgba(0,0,0,0.15);
+  --elevation-lg: 0 10px 20px rgba(0,0,0,0.19);
+  --elevation-xl: 0 15px 25px rgba(0,0,0,0.2);
+
+  /* Component Tokens */
+  --button-primary-bg: #1976D2;
+  --button-primary-bg-hover: #1565C0;
+  --button-negative-bg: #C10015;
+  --button-negative-bg-hover: #B71C1C;
+  --button-border-radius: 4px;
+  --button-padding-x: 16px;
+  --button-padding-y: 8px;
+  
+  --input-border-color: #E0E0E0;
+  --input-border-color-focus: #1976D2;
+  --input-border-radius: 4px;
+  --input-padding: 8px;
+  
+  --card-border-radius: 8px;
+  --card-padding: 16px;
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+/* Dark mode tokens (future enhancement) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #BDBDBD;
+    --color-bg-default: #121212;
+    --color-bg-paper: #1E1E1E;
+    --color-bg-surface: #1E1E1E;
+    --color-border-default: #424242;
+  }
+}

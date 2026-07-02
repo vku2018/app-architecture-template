@@ -6,6 +6,7 @@ import quasarIconSet from 'quasar/icon-set/svg-material-icons'
 
 import '@quasar/extras/material-icons/material-icons.css'
 import 'quasar/dist/quasar.css'
+import './shared/ui/tokens/tokens.css'
 
 import App from './App.vue'
 import router from './router'
