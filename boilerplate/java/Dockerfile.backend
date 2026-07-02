@@ -1,27 +1,36 @@
-# Multi-module build: common → order-service
-FROM eclipse-temurin:21-jdk-alpine AS builder
+# Multi-stage build for Java Spring Boot backend (multi-module)
+# Builder: Maven + JDK 21 | Runtime: UBI9 + JRE 21
+FROM maven:3.9.6-eclipse-temurin-21 AS builder
 ARG GIT_COMMIT=unknown
-WORKDIR /build
+WORKDIR /app
 
-# Copy both modules
-COPY common/ ./common/
-COPY order-service/ ./order-service/
+# Copy parent pom and module poms for dependency caching
+COPY pom.xml .
+COPY common/pom.xml common/pom.xml
+COPY order-service/pom.xml order-service/pom.xml
 
-# Ensure mvnw is executable in both modules
-RUN chmod +x common/mvnw order-service/mvnw
+# Download dependencies (cached layer)
+RUN mvn dependency:go-offline -q
 
-# Build & install common to local Maven repo
-RUN cd common && ./mvnw -B install -DskipTests
+# Copy source code
+COPY common/src common/src
+COPY order-service/src order-service/src
 
-# Build order-service (common is now in local repo)
-RUN cd order-service && ./mvnw -B package -DskipTests
+# Build: install common to local .m2, then package order-service
+RUN mvn -f common/pom.xml clean install -DskipTests -q && \
+    mvn -f order-service/pom.xml clean package -DskipTests -q
 
-# ── Production runtime ──
-FROM eclipse-temurin:21-jre-alpine
+# ── Runtime ──
+FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:latest
 ARG GIT_COMMIT=unknown
 LABEL commit="$GIT_COMMIT"
-RUN apk add --no-cache curl
 WORKDIR /app
-COPY --from=builder /build/order-service/target/*.jar app.jar
+
+COPY --from=builder /app/order-service/target/order-service-*.jar app.jar
+
 EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=5 \
+  CMD curl -f http://localhost:8080/actuator/health || exit 1
+
 ENTRYPOINT ["java", "-jar", "app.jar"]
