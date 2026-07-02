@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/openapi-typescript.json",
+  "input": {
+    "source": "http://localhost:8000/v3/api-docs",
+    "comment": "Backend OpenAPI v3 spec endpoint"
+  },
+  "output": {
+    "path": "src/generated/api.ts",
+    "format": true,
+    "exportType": true
+  },
+  "options": {
+    "pathParamsAsTypes": true,
+    "transform": {
+      "comment": "Custom transforms can be added here"
+    }
+  },
+  "comment": "Run: npx openapi-typescript -c openapi-ts.config.json"
+}
