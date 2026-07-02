@@ -1,14 +1,14 @@
 <template>
-  <div class="flex flex-center column" style="min-height: 100vh;">
-    <q-card class="q-pa-md" style="width: 400px; max-width: 90vw;">
-      <q-card-section>
-        <div class="text-h6 text-center">Login</div>
-        <div v-if="isDev" class="text-caption text-grey text-center q-mt-sm" data-testid="login-demo-credentials">
+  <main class="flex flex-center column" style="min-height: 100vh;">
+    <section>
+      <header>
+        <h1 class="text-h6 text-center">Login</h1>
+        <p v-if="isDev" class="text-caption text-grey text-center q-mt-sm" data-testid="login-demo-credentials">
           Demo: Username: <strong>admin</strong> / Password: <strong>admin123</strong>
-        </div>
-      </q-card-section>
+        </p>
+      </header>
 
-      <q-card-section>
+      <q-card class="q-pa-md" style="width: 400px; max-width: 90vw;">
         <q-form @submit.prevent="handleSubmit">
           <q-input
             v-model="username"
@@ -50,9 +50,9 @@
             data-testid="login-submit-button"
           />
         </q-form>
-      </q-card-section>
-    </q-card>
-  </div>
+      </q-card>
+    </section>
+  </main>
 </template>
 
 <script setup lang="ts">

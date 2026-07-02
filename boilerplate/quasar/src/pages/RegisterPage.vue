@@ -1,14 +1,14 @@
 <template>
-  <div class="flex flex-center column" style="min-height: 100vh;">
-    <q-card class="q-pa-md" style="width: 400px; max-width: 90vw;">
-      <q-card-section>
-        <div class="text-h6 text-center">Create Account</div>
-        <div class="text-caption text-grey text-center q-mt-sm">
+  <main class="flex flex-center column" style="min-height: 100vh;">
+    <section>
+      <header>
+        <h1 class="text-h6 text-center">Create Account</h1>
+        <p class="text-caption text-grey text-center q-mt-sm">
           Join our community today.
-        </div>
-      </q-card-section>
+        </p>
+      </header>
 
-      <q-card-section>
+      <q-card class="q-pa-md" style="width: 400px; max-width: 90vw;">
         <q-form @submit.prevent="handleSubmit">
           <q-input
             v-model="username"
@@ -61,14 +61,14 @@
             data-testid="register-submit-button"
           />
 
-          <div class="text-center q-mt-md">
+          <p class="text-center q-mt-md">
             Already have an account?
             <q-btn flat no-caps label="Login" @click="router.push('/')" data-testid="register-login-link" />
-          </div>
+          </p>
         </q-form>
-      </q-card-section>
-    </q-card>
-  </div>
+      </q-card>
+    </section>
+  </main>
 </template>
 
 <script setup lang="ts">

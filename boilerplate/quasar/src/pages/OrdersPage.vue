@@ -1,7 +1,7 @@
 <template>
-  <q-page class="q-pa-md">
-    <div class="row items-center q-mb-md">
-      <div class="text-h5">Orders</div>
+  <main class="q-pa-md">
+    <header class="row justify-between items-center q-mb-lg">
+      <h1 class="text-h5" data-testid="orders-page-heading">Orders</h1>
       <q-input
         v-model="filter"
         label="Search orders..."
@@ -15,30 +15,32 @@
           <q-icon name="search" />
         </template>
       </q-input>
-    </div>
+    </header>
 
-    <q-table
-      title="Order History"
-      :rows="orders"
-      :columns="columns"
-      row-key="id"
-      v-model:pagination="pagination"
-      :filter="filter"
-      @request="onRequest"
-    >
-      <template v-slot:body-cell-items="props">
-        <q-td :props="props">
-          {{ props.value.join(', ') }}
-        </q-td>
-      </template>
-      
-      <template v-slot:body-cell-total="props">
-        <q-td :props="props">
-          ${{ props.value.toFixed(2) }}
-        </q-td>
-      </template>
-    </q-table>
-  </q-page>
+    <section>
+      <q-table
+        title="Order History"
+        :rows="orders"
+        :columns="columns"
+        row-key="id"
+        v-model:pagination="pagination"
+        :filter="filter"
+        @request="onRequest"
+      >
+        <template v-slot:body-cell-items="props">
+          <q-td :props="props">
+            {{ props.value.join(', ') }}
+          </q-td>
+        </template>
+        
+        <template v-slot:body-cell-total="props">
+          <q-td :props="props">
+            ${{ props.value.toFixed(2) }}
+          </q-td>
+        </template>
+      </q-table>
+    </section>
+  </main>
 </template>
 
 <script setup lang="ts">
