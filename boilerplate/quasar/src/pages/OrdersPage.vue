@@ -2,6 +2,19 @@
   <q-page class="q-pa-md">
     <div class="row items-center q-mb-md">
       <div class="text-h5">Orders</div>
+      <q-input
+        v-model="filter"
+        label="Search orders..."
+        outlined
+        dense
+        class="q-ml-auto"
+        style="width: 300px"
+        debounce="300"
+      >
+        <template v-slot:append>
+          <q-icon name="search" />
+        </template>
+      </q-input>
     </div>
 
     <q-table
@@ -10,6 +23,7 @@
       :columns="columns"
       row-key="id"
       v-model:pagination="pagination"
+      :filter="filter"
       @request="onRequest"
     >
       <template v-slot:body-cell-items="props">
@@ -71,6 +85,8 @@ const columns = [
 ];
 
 const orders = ref<Order[]>([]);
+const filter = ref('');
+
 interface PaginationState {
   page: number;
   rowsPerPage: number;

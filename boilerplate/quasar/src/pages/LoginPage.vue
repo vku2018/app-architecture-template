@@ -3,7 +3,7 @@
     <q-card class="q-pa-md" style="width: 400px; max-width: 90vw;">
       <q-card-section>
         <div class="text-h6 text-center">Login</div>
-        <div class="text-caption text-grey text-center q-mt-sm" data-testid="login-demo-credentials">
+        <div v-if="isDev" class="text-caption text-grey text-center q-mt-sm" data-testid="login-demo-credentials">
           Demo: Username: <strong>admin</strong> / Password: <strong>admin123</strong>
         </div>
       </q-card-section>
@@ -60,6 +60,8 @@ import { useAuthStore } from '../stores/auth'
 
 const router = useRouter()
 const auth = useAuthStore()
+
+const isDev = import.meta.env.DEV
 
 const username = ref('')
 const password = ref('')
