@@ -7,7 +7,7 @@ import { OrderId } from "@domain/models/order-id.value-object";
 import { OrderItem } from "@domain/models/order-item.value-object";
 import { Order } from "@domain/models/order.aggregate";
 import { OrderRepositoryPort } from "@domain/ports/order-repository.port";
-import { IEventPublisher } from "@domain/ports/event-publisher.port";
+import { OutboxRepository } from "@infrastructure/persistence/outbox.repository";
 import { OrderPlaced } from "@domain/events/order-placed.event";
 
 import { PlaceOrderUseCase } from "./place-order.use-case.interface";
@@ -19,8 +19,7 @@ export class PlaceOrderUseCaseImpl implements PlaceOrderUseCase {
   constructor(
     @Inject("OrderRepositoryPort")
     private readonly orderRepository: OrderRepositoryPort,
-    @Inject("IEventPublisher")
-    private readonly eventPublisher: IEventPublisher,
+    private readonly outboxRepository: OutboxRepository,
   ) {}
 
   async execute(dto: PlaceOrderDto): Promise<OrderResponseDto> {
@@ -40,13 +39,31 @@ export class PlaceOrderUseCaseImpl implements PlaceOrderUseCase {
 
     await this.orderRepository.save(confirmedOrder);
 
-    // Emit domain event with correlation ID
+    // Write domain event to outbox (ADR-02: Transactional Outbox Pattern)
     const orderPlacedEvent = new OrderPlaced(
       confirmedOrder.id,
       confirmedOrder.totalAmount().toString(),
       correlationId,
     );
-    await this.eventPublisher.publish(orderPlacedEvent);
+    
+    await this.outboxRepository.persist({
+      aggregateType: "Order",
+      aggregateId: confirmedOrder.id.value,
+      eventType: "OrderPlaced",
+      payload: {
+        orderId: confirmedOrder.id.value,
+        customerId: confirmedOrder.customerId,
+        totalAmount: confirmedOrder.totalAmount().toString(),
+        status: confirmedOrder.status,
+        items: confirmedOrder.items.map((item) => ({
+          productId: item.productId,
+          quantity: item.quantity,
+          unitPrice: item.unitPrice.toString(),
+        })),
+        correlationId,
+      },
+      correlationId,
+    });
 
     return {
       orderId: confirmedOrder.id.value,

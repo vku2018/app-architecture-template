@@ -26,8 +26,10 @@ import { OrderItemEntity } from "./infrastructure/persistence/order-item.entity"
 import { OrderEntity } from "./infrastructure/persistence/order.entity";
 import { OrderTypeOrmRepository } from "./infrastructure/persistence/order.typeorm-repository";
 import { OutboxEvent } from "./infrastructure/persistence/outbox-event.entity";
+import { OutboxRelayService } from "./infrastructure/events/outbox-relay.service";
 import { IdempotencyKeyEntity } from "./infrastructure/persistence/idempotency-key.entity";
 import { TypeOrmIdempotencyAdapter } from "./infrastructure/persistence/idempotency.adapter";
+import { OutboxRepository } from "./infrastructure/persistence/outbox.repository";
 import { SeedDataService } from "./infrastructure/persistence/seed-data.service";
 import { User } from "./infrastructure/persistence/user.entity";
 import { UserTypeOrmRepository } from "./infrastructure/persistence/user.typeorm-repository";
@@ -89,6 +91,8 @@ import { JwtTokenService } from "./infrastructure/security/jwt-token.service";
       provide: IdempotencyPort,
       useClass: TypeOrmIdempotencyAdapter,
     },
+    // Outbox repository (ADR-02)
+    OutboxRepository,
     // Use Cases
     {
       provide: "PlaceOrderUseCase",
@@ -124,6 +128,8 @@ import { JwtTokenService } from "./infrastructure/security/jwt-token.service";
     },
     // Infrastructure services
     SecurityAuditLogger,
+    // Outbox relay (ADR-02)
+    OutboxRelayService,
     // Application Services
     OrderApplicationService,
     SeedDataService,
