@@ -1,51 +1,31 @@
 # Scaffolding Tools
 
-Replaced monolithic Yeoman with stack-native scaffolding tools.
+**Status:** No automated scaffolding tools are currently maintained in this repository.
 
-| Stack | Tool | Directory | Status |
-|-------|------|-----------|--------|
-| Python | Cookiecutter | `cookiecutter-python/` | Skeleton (needs Jinja transformation) |
-| Java | Maven Archetype | _TBD_ | Planned |
-| ReactJS/Quasar | Yeoman | _TBD_ | Planned |
+All service and feature scaffolding is performed manually following the guidelines in:
+- `docs/01-agnostic/03-guidelines/04-scaffolding.md` — Manual scaffolding checklist
+- `cody-scaffold-new-service` skill — Automated service creation via agent workflow
 
-## Rationale
+## Historical Context
 
-Yeoman is a JavaScript tool forcing EJS templates onto Java/Python stacks. Each ecosystem has native, mature alternatives:
+Previous iterations explored:
+- **Yeoman** (JavaScript-based templating) — Not implemented, removed
+- **Cookiecutter** (Python-based templating) — Skeleton existed, not maintained
+- **Maven Archetype** (Java-based templating) — Planned, never implemented
 
-- **Java:** Maven Archetypes are the de facto standard. Integrates with `mvn archetype:generate`. No Node dependency.
-- **Python:** Cookiecutter is the de facto standard. Jinja2 templates, integrates with `pip install cookiecutter`. No Node dependency.
-- **JavaScript:** Yeoman remains appropriate — ESM/CommonJS native, npm ecosystem.
+The current approach favors:
+1. **Direct boilerplate copy** from `boilerplate/*/order-service/` directories
+2. **Agent-assisted scaffolding** via the `cody-scaffold-new-service` skill
+3. **Manual implementation** following the SOP checklists
 
-## Migration
+## Directory Structure
 
-```bash
-# Before (monolithic Yeoman)
-npm install -g yo generator-clean-architecture
-yo clean-architecture:app --stack=java --service-name=order-service
-
-# After (stack-native)
-# Java:
-mvn archetype:generate -DarchetypeGroupId=com.example.architecture \
-  -DarchetypeArtifactId=clean-architecture-archetype
-
-# Python:
-pip install cookiecutter
-cookiecutter tools/cookiecutter-python
-
-# ReactJS/Quasar:
-npm install -g yo
-cd tools/yeoman-js && npm link
-yo clean-architecture:app --stack=reactjs --service-name=admin-ui
+```
+tools/
+└── README.md    # This file - no templating tools maintained
 ```
 
 ## Validation
 
-Each tool must prove it produces passing code before being marked Active:
-
-| Tool | Validation |
-|------|------------|
-| Maven Archetype | `mvn archetype:generate` → `mvn compile test` |
-| Cookiecutter | `cookiecutter .` → `python3 -m py_compile src/main.py` |
-| Yeoman JS | `yo` → `npm run build` → `npm test` |
-
+Any future scaffolding tool must prove it produces passing code before being marked Active.
 See `docs/01-agnostic/01-standards/21-validation-harness.md` §SOP-21.

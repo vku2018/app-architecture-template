@@ -66,9 +66,9 @@ Every task MUST traverse these five phases in order. No phase may be skipped. No
 **Purpose:** Generate or modify code following project patterns.
 
 **Inputs:**
-- Boilerplate patterns from `boilerplate/<stack>/`
+**Inputs:**
 - Few-shot prompt templates from `prompts/` (Standard 27)
-- Generator templates from `generators/`
+- Boilerplate templates from `boilerplate/*/`
 
 **Outputs:**
 - New or modified source files
@@ -76,13 +76,13 @@ Every task MUST traverse these five phases in order. No phase may be skipped. No
 - Updated documentation (if API changes)
 
 **Methods:**
-1. **Generator-first:** Use Yeoman generator if pattern exists
-2. **Template-second:** Use prompt template from `prompts/` if no generator
-3. **Manual-third:** Write code manually only if no template exists, then extract template
+1. **Boilerplate-first:** Copy from `boilerplate/*/order-service/` if creating new service
+2. **Skill-second:** Use `cody-scaffold-new-service` skill for agent-assisted scaffolding
+3. **Manual-third:** Write code manually only if no template exists, then extract pattern
 
 **Rules:**
-- If a generator exists for the pattern, USE IT. Do not manually write what a generator can produce.
-- If you manually write code that could be generated, extract it into a generator or prompt template after the task.
+- If a boilerplate exists for the pattern, USE IT. Do not manually write what a boilerplate provides.
+- If you manually write code that could be scaffolded, document the pattern for future reuse.
 - Every scaffolded file MUST have a corresponding test file.
 
 ### Phase 3: Validate
@@ -184,24 +184,24 @@ Gate 1 → Gate 2 → Gate 3 → Gate 4 → Gate 5 → Gate 6 → Gate 7
 
 ### Generator Hierarchy
 
-Generators exist at three levels. Prefer higher levels.
+Scaffolding exists at three levels. Prefer higher levels.
 
 | Level | Location | Use When | Examples |
 |-------|----------|----------|----------|
-| 1. Framework | `generators/` | Pattern is reusable across projects | `yo clean-architecture:endpoint` |
-| 2. Project | `scripts/generate-*` | Pattern is project-specific but reusable | `./scripts/generate-api-client.sh` |
-| 3. Inline | Agent-generated | One-off task, not worth templating | Manual code with inline comments |
+| 1. Framework | `boilerplate/*/` | Pattern is reusable across projects | Copy from `boilerplate/java/order-service/` |
+| 2. Project | `scripts/scaffold-*` | Pattern is project-specific but reusable | `./scripts/scaffold-new-service.sh` |
+| 3. Inline | Agent-assisted | One-off task, not worth templating | `cody-scaffold-new-service` skill |
 
-### Generator Rules
+### Scaffolding Rules
 
-1. **Every generator MUST produce complete, compilable output** — no placeholders, no TODOs
-2. **Every generator MUST include test generation** — scaffolding without tests is incomplete
-3. **Every generator MUST reference the governing standard** — e.g., "per Standard 02, domain layer has zero framework imports"
-4. **New generators MUST be added to the index** — update `generators/README.md` and `docs/00-index.md`
+1. **All scaffolding MUST produce complete, compilable output** — no placeholders, no TODOs
+2. **All scaffolding MUST include test structure** — scaffolding without tests is incomplete
+3. **All scaffolding MUST reference the governing standard** — e.g., "per Standard 02, domain layer has zero framework imports"
+4. **New scaffolding approaches MUST be documented** — update `tools/README.md` and this standard
 
-### Prompt Template Generators
+### Prompt Template Scaffolding
 
-When a task is performed manually 3+ times, extract it into a prompt template in `prompts/` (Standard 27). When a prompt template is used 5+ times, consider elevating it to a Yeoman generator.
+When a task is performed manually 3+ times, extract it into a skill or prompt template. When a skill is used 5+ times, consider elevating it to automated scaffolding.
 
 ## Validation Harness (MUST)
 
