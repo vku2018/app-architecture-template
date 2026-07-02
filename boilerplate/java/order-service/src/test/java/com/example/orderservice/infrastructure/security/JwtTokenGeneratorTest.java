@@ -1,5 +1,7 @@
 package com.example.orderservice.infrastructure.security;
 
+import com.example.orderservice.domain.models.Email;
+import com.example.orderservice.domain.models.Password;
 import com.example.orderservice.domain.models.Role;
 import com.example.orderservice.domain.models.User;
 import com.example.orderservice.domain.models.UserId;
@@ -12,8 +14,9 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.time.temporal.ChronoUnit;
-import java.util.Collections;
+import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -110,25 +113,14 @@ class JwtTokenGeneratorTest {
         assertThat(diff).isBetween(3595L, 3600L);
     }
 
-    // ---- helpers ----
-
     private User createTestUser() {
-        User user = new User(
-            new UserId(UUID.randomUUID()),
-            new com.example.orderservice.domain.models.Email("test@example.com"),
-            "hashedPassword",
-            Collections.singletonList(new Role("USER", "User")),
-            true
-        );
-        // Add ADMIN role for claim assertion
-        user = new User(
-            user.getId(),
-            user.getEmail(),
-            user.getPasswordHash(),
-            java.util.List.of(new Role("USER", "User"), new Role("ADMIN", "Admin")),
-            user.isEnabled()
-        );
-        return user;
+        UserId userId = new UserId(UUID.randomUUID());
+        Email email = new Email("test@example.com");
+        Password password = new Password("hashedPassword");
+        Set<Role> roles = Set.of(Role.USER, Role.ADMIN);
+        OffsetDateTime now = OffsetDateTime.now();
+        
+        return new User(userId, email, password, roles, true, now);
     }
 
     private Claims parseClaims(String token) {
