@@ -1,20 +1,19 @@
 ---
-title: "Java — Spring Boot / React"
+title: "Java — Spring Boot"
 number: "00"
 type: "Documentation"
 created: "2026-06-27"
 status: "active"
 ---
-# Java — Spring Boot / React
+# Java — Spring Boot
 
-> Platform-specific guidance for the Java + Spring Boot + React stack.
+> Platform-specific guidance for the Java + Spring Boot stack.
 
 ## Reading Sequence
 
 | # | Directory | Purpose |
 |---|-----------|---------|
 | **10** | **[Backend](01-backend/)** | Spring Boot, JPA, Domain-Driven Design |
-| **20** | **[Frontend](02-frontend/)** | React, Ant Design |
 | **30** | **[DevOps](03-devops/)** | CI/CD, Docker, Kubernetes |
 | **40** | **[ADRs](04-adrs/)** | Stack-specific architectural decisions |
 | **50** | **[Guidelines](05-guidelines/)** | Batch processing patterns |
@@ -29,12 +28,6 @@ status: "active"
 | 01 | [01-database.md](01-backend/01-database.md) | Database patterns and conventions |
 | 02 | [02-mdc-logging.md](01-backend/02-mdc-logging.md) | MDC logging for request tracing |
 | 03 | [03-persistence.md](01-backend/03-persistence.md) | JPA/Hibernate persistence patterns |
-
-## 20 — Frontend
-
-| # | Document | Purpose |
-|---|----------|---------|
-| 00 | [00-overview.md](02-frontend/00-overview.md) | React frontend architecture |
 
 ## 30 — DevOps
 

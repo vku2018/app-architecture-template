@@ -1,20 +1,19 @@
 ---
-title: "Python — FastAPI / Quasar"
+title: "Python — FastAPI"
 number: "00"
 type: "Documentation"
 created: "2026-06-27"
 status: "active"
 ---
-# Python — FastAPI / Quasar
+# Python — FastAPI
 
-> Platform-specific guidance for the Python + FastAPI + Quasar stack.
+> Platform-specific guidance for the Python + FastAPI stack.
 
 ## Reading Sequence
 
 | # | Directory | Purpose |
 |---|-----------|---------|
 | **10** | **[Backend](01-backend/)** | FastAPI, SQLAlchemy, Domain-Driven Design |
-| **20** | **[Frontend](02-frontend/)** | Quasar, Vue 3 |
 | **30** | **[DevOps](03-devops/)** | CI/CD, Docker, Kubernetes |
 | **40** | **[ADRs](04-adrs/)** | Stack-specific architectural decisions |
 | **50** | **[Guidelines](05-guidelines/)** | Batch processing patterns |
@@ -28,12 +27,6 @@ status: "active"
 | 00 | [00-overview.md](01-backend/00-overview.md) | Backend architecture overview |
 | 01 | [01-mdc-logging.md](01-backend/01-mdc-logging.md) | MDC logging for request tracing |
 | 02 | [02-database.md](01-backend/02-database.md) | SQLAlchemy database patterns |
-
-## 20 — Frontend
-
-| # | Document | Purpose |
-|---|----------|---------|
-| 00 | [00-overview.md](02-frontend/00-overview.md) | Quasar frontend architecture |
 
 ## 30 — DevOps
 
