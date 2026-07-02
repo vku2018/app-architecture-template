@@ -1,79 +1,174 @@
-import { Injectable } from "@nestjs/common";
-import { Cron, CronExpression } from "@nestjs/schedule";
+import { Injectable, Logger } from '@nestjs/common';
+import { InjectQueue } from '@nestjs/bull';
+import { Queue } from 'bull';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { BatchJobEntity } from './batch-job.entity';
 
 /**
- * NestJS batch job demonstration.
- *
- * Maps to Java Spring Batch tasklet and Python Prefect flow.
- * Status lifecycle: SCHEDULED → RUNNING → COMPLETED | FAILED
- *
- * In production, heavy batch work should use BullMQ queues (Redis-backed)
- * so jobs survive process restarts.
+ * Service for managing batch job lifecycle (ADR-03).
+ * 
+ * Responsibilities:
+ * - Create batch job records
+ * - Enqueue batch jobs to BullMQ
+ * - Monitor job progress
+ * - Handle manual retries
  */
-interface BatchJobStatus {
-  jobId: string;
-  status: "SCHEDULED" | "RUNNING" | "COMPLETED" | "FAILED";
-  recordsProcessed: number;
-  recordsFailed: number;
-  errorMessage?: string;
-  startedAt?: Date;
-  completedAt?: Date;
-}
-
 @Injectable()
 export class BatchJobService {
-  private readonly jobs = new Map<string, BatchJobStatus>();
+  private readonly logger = new Logger(BatchJobService.name);
 
-  getStatus(jobId: string): BatchJobStatus | undefined {
-    return this.jobs.get(jobId);
-  }
+  constructor(
+    @InjectQueue('order-batch') private readonly batchQueue: Queue,
+    @InjectRepository(BatchJobEntity)
+    private readonly batchJobRepo: Repository<BatchJobEntity>,
+  ) {}
 
-  startJob(jobId: string): void {
-    this.jobs.set(jobId, {
-      jobId,
-      status: "RUNNING",
+  /**
+   * Create and start a new batch job.
+   * 
+   * @param jobName Human-readable name (e.g., "Daily Order Processing")
+   * @param jobType Type identifier (e.g., "ORDER_PROCESSING")
+   * @param options Job options (concurrency, attempts, etc.)
+   * @returns Created batch job entity
+   */
+  async createBatchJob(
+    jobName: string,
+    jobType: string,
+    options: {
+      chunkSize?: number;
+      concurrency?: number;
+      attempts?: number;
+    } = {},
+  ): Promise<BatchJobEntity> {
+    // Create batch job record
+    const batchJob = this.batchJobRepo.create({
+      jobName,
+      jobType,
+      businessStatus: 'SCHEDULED',
       recordsProcessed: 0,
       recordsFailed: 0,
-      startedAt: new Date(),
     });
-  }
 
-  completeJob(jobId: string, processed: number, failed: number): void {
-    const j = this.jobs.get(jobId);
-    if (!j) return;
-    j.status = "COMPLETED";
-    j.recordsProcessed = processed;
-    j.recordsFailed = failed;
-    j.completedAt = new Date();
-  }
+    const savedJob = await this.batchJobRepo.save(batchJob);
 
-  failJob(jobId: string, errorMessage: string): void {
-    const j = this.jobs.get(jobId);
-    if (!j) return;
-    j.status = "FAILED";
-    j.errorMessage = errorMessage;
-    j.completedAt = new Date();
+    // Enqueue to BullMQ
+    await this.batchQueue.add(
+      'process-orders',
+      {
+        batchRunId: savedJob.id,
+        chunkSize: options.chunkSize || 100,
+      },
+      {
+        attempts: options.attempts || 3,
+        backoff: {
+          type: 'exponential',
+          delay: 2000, // 2s, 4s, 8s...
+        },
+        removeOnComplete: {
+          age: 3600, // Keep completed jobs for 1 hour
+        },
+        removeOnFail: {
+          age: 86400, // Keep failed jobs for 24 hours
+        },
+      },
+    );
+
+    this.logger.log(`Batch job created: id=${savedJob.id}, name=${jobName}`);
+
+    return savedJob;
   }
 
   /**
-   * Scheduled batch job — runs every hour.
-   * Maps to Java @Scheduled / Quartz and Python Prefect @flow.
+   * Get batch job by ID.
    */
-  @Cron(CronExpression.EVERY_HOUR)
-  async runHourlyCleanup(): Promise<void> {
-    const jobId = `cleanup-${Date.now()}`;
-    this.startJob(jobId);
-    try {
-      const processed = await this.simulateCleanup();
-      this.completeJob(jobId, processed, 0);
-    } catch (e) {
-      this.failJob(jobId, (e as Error).message);
-    }
+  async getBatchJob(id: number): Promise<BatchJobEntity | null> {
+    return this.batchJobRepo.findOne({ where: { id } });
   }
 
-  private async simulateCleanup(): Promise<number> {
-    // Simulated work; replace with real business logic.
-    await new Promise((r) => setTimeout(r, 500));
-    return 100;
+  /**
+   * Get all batch jobs with optional filtering.
+   */
+  async getBatchJobs(filters?: {
+    status?: string;
+    jobType?: string;
+    limit?: number;
+  }): Promise<BatchJobEntity[]> {
+    const where: any = {};
+    
+    if (filters?.status) {
+      where.businessStatus = filters.status;
+    }
+    
+    if (filters?.jobType) {
+      where.jobType = filters.jobType;
+    }
+
+    return this.batchJobRepo.find({
+      where,
+      order: { createdAt: 'DESC' },
+      take: filters?.limit || 50,
+    });
+  }
+
+  /**
+   * Retry a failed batch job.
+   * 
+   * Creates a new job record and enqueues it.
+   * The idempotent processor will skip already-processed records.
+   */
+  async retryBatchJob(originalJobId: number): Promise<BatchJobEntity> {
+    const originalJob = await this.getBatchJob(originalJobId);
+    
+    if (!originalJob) {
+      throw new Error(`Batch job ${originalJobId} not found`);
+    }
+
+    this.logger.log(`Retrying batch job ${originalJobId} (${originalJob.jobName})`);
+
+    return this.createBatchJob(
+      `${originalJob.jobName} (Retry)`,
+      originalJob.jobType,
+      {
+        chunkSize: 100,
+        attempts: 3,
+      },
+    );
+  }
+
+  /**
+   * Cancel a running batch job.
+   * 
+   * Note: This only updates the business status.
+   * The actual BullMQ job must be cancelled separately.
+   */
+  async cancelBatchJob(id: number): Promise<void> {
+    await this.batchJobRepo.update(id, {
+      businessStatus: 'CANCELLED',
+      endedAt: new Date(),
+    });
+
+    this.logger.log(`Batch job ${id} cancelled`);
+  }
+
+  /**
+   * Get batch job statistics.
+   */
+  async getStats(): Promise<{
+    total: number;
+    completed: number;
+    failed: number;
+    processing: number;
+    scheduled: number;
+  }> {
+    const [total, completed, failed, processing, scheduled] = await Promise.all([
+      this.batchJobRepo.count(),
+      this.batchJobRepo.count({ where: { businessStatus: 'COMPLETED' } }),
+      this.batchJobRepo.count({ where: { businessStatus: 'FAILED' } }),
+      this.batchJobRepo.count({ where: { businessStatus: 'PROCESSING' } }),
+      this.batchJobRepo.count({ where: { businessStatus: 'SCHEDULED' } }),
+    ]);
+
+    return { total, completed, failed, processing, scheduled };
   }
 }

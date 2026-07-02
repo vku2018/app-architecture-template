@@ -33,6 +33,13 @@ export class OrderEntity {
   @VersionColumn({ name: "version", type: "int", default: 0 })
   version: number;
 
+  // ADR-03: Batch Idempotency - track which batch job processed this order
+  @Column({ name: "last_batch_run_id", type: "int", nullable: true })
+  lastBatchRunId?: number;
+
+  @Column({ name: "last_batch_run_at", type: "timestamptz", nullable: true })
+  lastBatchRunAt?: Date;
+
   @OneToMany(() => OrderItemEntity, (item) => item.order, {
     cascade: true,
     orphanedRowAction: "delete",
