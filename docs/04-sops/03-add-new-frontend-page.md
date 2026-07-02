@@ -14,7 +14,7 @@ Adding a new React page component with routing, API integration, and state manag
 
 ## Files & Locations
 
-### Frontend (boilerplate/frontend)
+### Frontend (boilerplate/reactjs)
 
 | File | Path | Purpose |
 |------|------|---------|
@@ -156,7 +156,6 @@ export default useProductName;
 
 ```typescript
 // src/components/ProductNameList.tsx
-import { Empty, Spin } from 'antd';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ProductName } from '@src/types/ProductName';
@@ -170,9 +169,9 @@ interface ProductNameListProps {
 const ProductNameList: React.FC<ProductNameListProps> = ({ productNames, loading, error }) => {
   if (error) {
     return (
-      <div style={{ textAlign: 'center', padding: 40 }}>
-        <div style={{ color: '#ff4d4f' }}>
-          <h3>Error loading product names</h3>
+      <div className="text-center p-10">
+        <div className="text-red-500">
+          <h3 className="text-lg font-semibold">Error loading product names</h3>
           <p>{error.message}</p>
         </div>
       </div>
@@ -181,55 +180,45 @@ const ProductNameList: React.FC<ProductNameListProps> = ({ productNames, loading
 
   if (loading) {
     return (
-      <div style={{ textAlign: 'center', padding: 40 }}>
-        <Spin size="large" />
+      <div className="text-center p-10">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto" />
       </div>
     );
   }
 
   if (!productNames || productNames.length === 0) {
     return (
-      <div style={{ textAlign: 'center', padding: 40 }}>
-        <Empty
-          description="No product names found. Create one to get started."
-          image={Empty.PRESENTED_IMAGE_SIMPLE}
-        />
+      <div className="text-center p-10">
+        <p className="text-gray-500">No product names found. Create one to get started.</p>
       </div>
     );
   }
 
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-      <h2>Product Names</h2>
-      <div style={{ marginTop: 24 }}>
+    <div className="max-w-6xl mx-auto">
+      <h2 className="text-2xl font-bold mb-6">Product Names</h2>
+      <div className="space-y-4">
         {productNames.map((item) => (
           <div
             key={item.id}
-            style={{
-              padding: 16,
-              marginBottom: 16,
-              backgroundColor: 'white',
-              borderRadius: 6,
-              border: '1px solid #f0f0f0',
-              boxShadow: '0 1px 2px rgba(0, 0, 0, 0.03)',
-            }}
+            className="p-4 bg-white rounded-lg border border-gray-200 shadow-sm"
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="flex justify-between items-center">
               <div>
                 <Link
                   to={`/product-names/${item.id}`}
-                  style={{ fontSize: 18, fontWeight: 500 }}
+                  className="text-lg font-medium text-blue-600 hover:underline"
                 >
                   {item.name}
                 </Link>
-                <div style={{ color: '#8c8c8c', fontSize: 14, marginTop: 4 }}>
+                <div className="text-sm text-gray-500 mt-1">
                   Created: {item.createdAt}
                 </div>
               </div>
             </div>
-            <div style={{ marginTop: 12, padding: '12px', backgroundColor: '#fafafa', borderRadius: 4 }}>
-              <div style={{ fontWeight: 500, marginBottom: 8 }}>Description:</div>
-              <div style={{ fontSize: 14, whiteSpace: 'pre-wrap' }}>{item.description}</div>
+            <div className="mt-3 p-3 bg-gray-50 rounded">
+              <div className="font-medium mb-2 text-sm">Description:</div>
+              <div className="text-sm whitespace-pre-wrap">{item.description}</div>
             </div>
           </div>
         ))}
@@ -245,77 +234,106 @@ export default ProductNameList;
 
 ```typescript
 // src/pages/ProductNamePage.tsx
-import { Button, Modal, Form, Input, Row, Col } from 'antd';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import useProductName from '@src/hooks/useProductName';
-import ProductNameList from '@src/components/ProductNameList';
+import { useAppDispatch, useAppSelector } from '@src/store/hooks';
+import { productNameSelectors, productNameActions } from '@src/store/slices/productNameSlice';
+import { CreateProductNameDto } from '@src/types/ProductName';
 
 const ProductNamePage: React.FC = () => {
-  const { productNames, loading, error, create, refresh } = useProductName();
+  const dispatch = useAppDispatch();
+  const productNames = useAppSelector(productNameSelectors.selectAll);
+  const loading = useAppSelector((state) => state.productName.loading);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [form] = Form.useForm();
+  const [formData, setFormData] = useState<CreateProductNameDto>({ name: '', description: '' });
 
   const handleCreate = async () => {
     try {
-      const values = await form.validateFields();
-      await create(values);
+      await dispatch(productNameActions.create(formData)).unwrap();
       setIsModalOpen(false);
-      form.resetFields();
+      setFormData({ name: '', description: '' });
     } catch (err) {
       console.error('Failed to create:', err);
     }
   };
 
+  const handleRefresh = () => {
+    dispatch(productNameActions.fetchAll());
+  };
+
   return (
-    <div>
-      <Row justify="space-between" align="middle" style={{ marginBottom: 24 }}>
-        <Col>
-          <h2 style={{ margin: 0 }}>Product Names</h2>
-          <div style={{ color: '#8c8c8c', fontSize: 14 }}>
+    <div className="p-6">
+      <div className="flex justify-between items-center mb-6">
+        <div>
+          <h2 className="text-2xl font-bold">Product Names</h2>
+          <div className="text-sm text-gray-500 mt-1">
             {loading ? 'Loading...' : `${productNames.length} item(s) found`}
           </div>
-        </Col>
-        <Col>
-          <Button type="primary" style={{ marginRight: 12 }} onClick={() => setIsModalOpen(true)}>
+        </div>
+        <div className="space-x-2">
+          <button
+            type="button"
+            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            onClick={() => setIsModalOpen(true)}
+          >
             New Product Name
-          </Button>
-          <Button onClick={refresh} loading={loading}>
+          </button>
+          <button
+            type="button"
+            className="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300"
+            onClick={handleRefresh}
+            disabled={loading}
+          >
             Refresh
-          </Button>
-        </Col>
-      </Row>
+          </button>
+        </div>
+      </div>
 
-      <ProductNameList productNames={productNames} loading={loading} error={error} />
+      <ProductNameList productNames={productNames} loading={loading} error={null} />
 
-      <Modal
-        title="Create Product Name"
-        open={isModalOpen}
-        onCancel={() => setIsModalOpen(false)}
-        footer={null}
-      >
-        <Form form={form} layout="vertical" onFinish={handleCreate}>
-          <Form.Item
-            name="name"
-            label="Name"
-            rules={[{ required: true, message: 'Please enter product name' }]}
-          >
-            <Input />
-          </Form.Item>
-          <Form.Item
-            name="description"
-            label="Description"
-            rules={[{ required: true, message: 'Please enter description' }]}
-          >
-            <Input.TextArea rows={4} />
-          </Form.Item>
-          <Form.Item>
-            <Button type="primary" htmlType="submit" block>
-              Create
-            </Button>
-          </Form.Item>
-        </Form>
-      </Modal>
+      {isModalOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 w-full max-w-md">
+            <h3 className="text-lg font-semibold mb-4">Create Product Name</h3>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                <input
+                  type="text"
+                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                <textarea
+                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  rows={4}
+                  value={formData.description}
+                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                />
+              </div>
+              <div className="flex space-x-2">
+                <button
+                  type="button"
+                  className="flex-1 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+                  onClick={handleCreate}
+                >
+                  Create
+                </button>
+                <button
+                  type="button"
+                  className="flex-1 px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300"
+                  onClick={() => setIsModalOpen(false)}
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
@@ -400,6 +418,8 @@ test('renders product items', () => {
 ## Notes
 
 - No `any` types - use explicit interfaces
-- Use Ant Design components for consistency
+- Use Tailwind CSS classes for styling consistency
+- Use Redux Toolkit with `createSlice` for state management
+- Use `useAppSelector` and `useAppDispatch` hooks from store
 - Hooks should follow `useCamelCase` naming
 - Component props should be typed with interfaces

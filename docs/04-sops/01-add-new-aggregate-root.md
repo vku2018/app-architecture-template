@@ -25,12 +25,12 @@ Adding a new domain entity (e.g., Product, Customer, Shipment) with its value ob
 | Persistence Repository | `src/main/java/com/example/orderservice/infrastructure/persistence/{Name}JpaRepository.java` | Spring Data JPA |
 | Persistence Adapter | `src/main/java/com/example/orderservice/infrastructure/persistence/Jpa{Name}Repository.java` | Repository implementation |
 
-### Frontend (boilerplate/frontend)
+### Frontend (boilerplate/reactjs)
 
 | File | Path | Purpose |
 |------|------|---------|
 | TypeScript Type | `src/types/{Name}.ts` | Interface definitions |
-| API Service | `src/services/{name}.ts` | API client methods |
+| API Service | `src/services/{name}.ts` | HTTP client methods |
 | Hook | `src/hooks/use{Name}s.ts` | React hook for data fetching |
 | Component | `src/components/{Name}List.tsx` | Presentational component |
 | Page | `src/pages/{Name}sPage.tsx` | Route-level page |

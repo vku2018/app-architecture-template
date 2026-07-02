@@ -59,16 +59,16 @@ jobs:
         with:
           node-version: '20'
           cache: 'npm'
-          cache-dependency-path: boilerplate/frontend/reactjs/package-lock.json
+          cache-dependency-path: boilerplate/reactjs/package-lock.json
 
       - name: Install Frontend dependencies
         if: matrix.stack == 'frontend'
-        working-directory: boilerplate/frontend/reactjs
+        working-directory: boilerplate/reactjs
         run: npm ci
 
       - name: Run dependency-cruiser (Frontend)
         if: matrix.stack == 'frontend'
-        working-directory: boilerplate/frontend/reactjs
+        working-directory: boilerplate/reactjs
         run: npm run depcruise -- --validate
 
       # Explicit failure handling
@@ -116,4 +116,4 @@ jobs:
         with:
           name: arch-report-frontend
           path: |
-            boilerplate/frontend/reactjs/dependency-cruiser-output/
+            boilerplate/reactjs/dependency-cruiser-output/

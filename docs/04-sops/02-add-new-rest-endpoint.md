@@ -26,12 +26,12 @@ Adding a new REST API endpoint for a domain operation (create, update, delete, q
 | Persistence Adapter | `src/main/java/com/example/orderservice/infrastructure/persistence/Jpa{Name}Repository.java` | DB access |
 | Integration Test | `src/test/java/com/example/orderservice/infrastructure/api/{Name}ControllerTest.java` | Endpoint tests |
 | Flyway Migration | `src/main/resources/db/migration/V{version}__{name}.sql` | Schema changes |
-
-### Frontend (boilerplate/frontend)
+### Frontend (boilerplate/reactjs)
 
 | File | Path | Purpose |
 |------|------|---------|
-| API Service | `src/services/{name}.ts` | HTTP client calls |
+| TypeScript Type | `src/types/{Name}.ts` | Interface definitions |
+| API Service | `src/services/{name}.ts` | API client calls |
 | Hook | `src/hooks/use{Name}.ts` | React hook for resource |
 | Component | `src/components/{Name}Form.tsx` | Form component |
 | Page | `src/pages/{Name}sPage.tsx` | List/create page |

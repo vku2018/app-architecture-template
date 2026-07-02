@@ -105,7 +105,7 @@ status: "active"
 |-------|----------------|
 | **Java** | ArchUnit tests, Spring Boot 3.4+, Maven, Lombok rules, Testcontainers |
 | **Python** | pytest architecture tests, FastAPI, SQLAlchemy, Poetry, dependency injection |
-| **React** | Ant Design 5, Zustand, TypeScript, Vite, dependency-cruiser validation |
+| **React** | Tailwind CSS, Redux Toolkit, TypeScript, Vite, dependency-cruiser validation |
 | **Quasar** | Vue 3, Pinia, TypeScript, Vite, Feature-Sliced Design |
 | **Infrastructure** | Dual-mode Docker Compose, Traefik labels, Nginx proxy, PostgreSQL |
 | **CI/CD** | Architecture gate, commit validation, secret rotation, dashboard generation |
