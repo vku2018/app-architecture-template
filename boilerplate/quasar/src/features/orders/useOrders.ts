@@ -11,7 +11,7 @@
  */
 
 import { ref, onMounted } from 'vue'
-import { ordersPortInstance } from '../../services/orders'
+import { ordersPortInstance } from '@/shared/api/orders'
 import type { Order } from './types'
 
 interface PaginationState {

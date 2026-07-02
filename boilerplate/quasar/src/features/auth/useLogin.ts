@@ -12,7 +12,7 @@
 
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '../stores/auth'
+import { useAuthStore } from '@/app/stores/auth'
 
 export function useLogin() {
   const router = useRouter()

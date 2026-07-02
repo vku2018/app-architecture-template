@@ -5,8 +5,8 @@
  */
 
 import { computed } from 'vue'
-import { useAuthStore } from '../stores/auth'
-import type { User, LoginCredentials, AuthResult } from '@/features/auth/types'
+import { useAuthStore } from '@/app/stores/auth'
+import type { User, LoginCredentials, AuthResult } from '@/entities/auth/model'
 
 export function useAuth() {
   const authStore = useAuthStore()
