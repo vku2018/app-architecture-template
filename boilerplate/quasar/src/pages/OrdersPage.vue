@@ -42,9 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import { ordersPortInstance } from '../services/orders';
-import type { Order } from '../features/orders/types';
+import { useOrders } from '../features/orders/useOrders'
 
 const columns = [
   { 
@@ -82,54 +80,12 @@ const columns = [
     sortable: true, 
     align: 'center' as const 
   },
-];
+]
 
-const orders = ref<Order[]>([]);
-const filter = ref('');
-
-interface PaginationState {
-  page: number;
-  rowsPerPage: number;
-  sortBy?: string;
-  descending?: boolean;
-  rowsNumber?: number;
-}
-
-const pagination = ref<PaginationState>({
-  page: 1,
-  rowsPerPage: 10,
-  sortBy: 'createdAt',
-  descending: false,
-  rowsNumber: 0,
-});
-
-interface TableRequestProps {
-  pagination: {
-    page: number;
-    rowsPerPage: number;
-    sortBy?: string;
-    descending?: boolean;
-  };
-}
-
-async function onRequest(props: TableRequestProps) {
-  const { page, rowsPerPage, sortBy, descending } = props.pagination;
-  
-  const sortField = sortBy ?? 'createdAt';
-  const sortOrder = descending ? 'desc' : 'asc' as const;
-
-  const response = await ordersPortInstance.getOrders({
-    page: page,
-    pageSize: rowsPerPage,
-    sortField: sortField,
-    sortOrder: sortOrder
-  });
-
-  orders.value = response.data;
-  pagination.value.rowsNumber = response.totalCount;
-}
-
-onMounted(() => {
-  onRequest({ pagination: pagination.value });
-});
+const {
+  orders,
+  filter,
+  pagination,
+  onRequest,
+} = useOrders()
 </script>

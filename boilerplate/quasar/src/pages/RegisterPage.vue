@@ -72,60 +72,21 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '../stores/auth'
+import { useRegister } from '../features/auth/useRegister'
 
 const router = useRouter()
-const auth = useAuthStore()
 
-const username = ref('')
-const email = ref('')
-const password = ref('')
-const usernameError = ref('')
-const emailError = ref('')
-const passwordError = ref('')
-const generalError = ref('')
-const isSubmitting = ref(false)
-
-function clearFieldError(field: string) {
-  if (field === 'username') usernameError.value = ''
-  if (field === 'email') emailError.value = ''
-  if (field === 'password') passwordError.value = ''
-}
-
-async function handleSubmit() {
-  usernameError.value = ''
-  emailError.value = ''
-  passwordError.value = ''
-  generalError.value = ''
-
-  let hasError = false
-  if (!username.value) {
-    usernameError.value = 'Username is required'
-    hasError = true
-  }
-  if (!email.value || !email.value.includes('@')) {
-    emailError.value = 'Valid email is required'
-    hasError = true
-  }
-  if (password.value.length < 6) {
-    passwordError.value = 'Password must be at least 6 characters'
-    hasError = true
-  }
-
-  if (hasError) return
-
-  isSubmitting.value = true
-  try {
-    const success = await auth.register(username.value, email.value, password.value)
-    if (success) {
-      router.push('/')
-    } else {
-      generalError.value = auth.error || 'Registration failed'
-    }
-  } finally {
-    isSubmitting.value = false
-  }
-}
+const {
+  username,
+  email,
+  password,
+  usernameError,
+  emailError,
+  passwordError,
+  generalError,
+  isSubmitting,
+  clearFieldError,
+  handleSubmit,
+} = useRegister()
 </script>

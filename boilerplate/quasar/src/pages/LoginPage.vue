@@ -56,24 +56,23 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
-import { useAuthStore } from '../stores/auth'
+import { computed } from 'vue'
+import { useLogin } from '../features/auth/useLogin'
 
-const router = useRouter()
-const auth = useAuthStore()
+const {
+  username,
+  password,
+  usernameError,
+  passwordError,
+  generalError,
+  correlationId,
+  isSubmitting,
+  isEmpty,
+  clearFieldError,
+  handleSubmit,
+} = useLogin()
 
 const isDev = import.meta.env.DEV
-
-const username = ref('')
-const password = ref('')
-const usernameError = ref('')
-const passwordError = ref('')
-const generalError = ref('')
-const correlationId = ref('')
-const isSubmitting = ref(false)
-
-const isEmpty = computed(() => !username.value || !password.value)
 
 const buttonStyle = computed(() => {
   if (isEmpty.value) {
@@ -87,46 +86,4 @@ const buttonStyle = computed(() => {
     cursor: 'pointer',
   }
 })
-
-function clearFieldError(field: string) {
-  if (field === 'username') usernameError.value = ''
-  if (field === 'password') passwordError.value = ''
-}
-
-async function handleSubmit() {
-  usernameError.value = ''
-  passwordError.value = ''
-  generalError.value = ''
-  correlationId.value = ''
-
-  let hasError = false
-  if (!username.value) {
-    usernameError.value = 'Username is required'
-    hasError = true
-  }
-  if (!password.value) {
-    passwordError.value = 'Password is required'
-    hasError = true
-  }
-
-  if (hasError) return
-
-  isSubmitting.value = true
-  try {
-    const success = await auth.login(username.value, password.value)
-    if (success) {
-      router.push('/landing')
-    } else {
-      generalError.value = auth.error || 'Invalid username or password'
-      // Extract correlation ID from error message
-      const match = auth.error?.match(/\(Ref: (req_\w+)\)/)
-      if (match) {
-        correlationId.value = match[1]
-      }
-      password.value = ''
-    }
-  } finally {
-    isSubmitting.value = false
-  }
-}
 </script>
