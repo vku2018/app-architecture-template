@@ -4,9 +4,9 @@ import com.example.orderservice.application.dtos.RegisterCommand;
 import com.example.orderservice.application.dtos.RegisterResult;
 import com.example.orderservice.domain.events.UserRegistered;
 import com.example.orderservice.domain.models.*;
-import com.example.orderservice.domain.ports.EventPublisher;
 import com.example.orderservice.domain.ports.PasswordHasher;
 import com.example.orderservice.domain.ports.UserRepository;
+import com.example.orderservice.infrastructure.persistence.OutboxEventWriter;
 
 import java.util.Set;
 
@@ -14,15 +14,15 @@ public class RegisterUserUseCaseImpl implements RegisterUserUseCase {
 
     private final UserRepository userRepository;
     private final PasswordHasher passwordHasher;
-    private final EventPublisher eventPublisher;
+    private final OutboxEventWriter outboxEventWriter;
 
     public RegisterUserUseCaseImpl(
             UserRepository userRepository,
             PasswordHasher passwordHasher,
-            EventPublisher eventPublisher) {
+            OutboxEventWriter outboxEventWriter) {
         this.userRepository = userRepository;
         this.passwordHasher = passwordHasher;
-        this.eventPublisher = eventPublisher;
+        this.outboxEventWriter = outboxEventWriter;
     }
 
     @Override
@@ -49,7 +49,8 @@ public class RegisterUserUseCaseImpl implements RegisterUserUseCase {
         User user = User.create(email, password, roles);
         User saved = userRepository.save(user);
 
-        eventPublisher.publish(new UserRegistered(saved.getId(), saved.getEmail().getValue()));
+        // Write to outbox (ADR-02: Transactional Outbox Pattern)
+        outboxEventWriter.persist("User", saved.getId().getValue().toString(), new UserRegistered(saved.getId(), saved.getEmail().getValue()));
 
         return new RegisterResult(
             saved.getId().getValue().toString(),

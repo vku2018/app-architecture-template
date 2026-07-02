@@ -14,12 +14,12 @@ import com.example.orderservice.application.usecases.RegisterUserUseCase;
 import com.example.orderservice.application.usecases.RegisterUserUseCaseImpl;
 import com.example.orderservice.application.usecases.SoftDeleteOrderUseCaseImpl;
 import com.example.orderservice.application.usecases.UpdateOrderStatusUseCaseImpl;
-import com.example.orderservice.domain.ports.EventPublisher;
 import com.example.orderservice.domain.ports.OrderRepository;
 import com.example.orderservice.domain.ports.PasswordHasher;
 import com.example.orderservice.domain.ports.TokenGenerator;
 import com.example.orderservice.domain.ports.UserRepository;
 import com.example.orderservice.domain.services.OrderPlacementService;
+import com.example.orderservice.infrastructure.persistence.OutboxEventWriter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -39,8 +39,8 @@ public class ApplicationConfig {
     @Bean
     public PlaceOrderUseCase placeOrderUseCase(
             OrderPlacementService orderPlacementService,
-            EventPublisher eventPublisher) {
-        return new PlaceOrderUseCaseImpl(orderPlacementService, eventPublisher);
+            OutboxEventWriter outboxEventWriter) {
+        return new PlaceOrderUseCaseImpl(orderPlacementService, outboxEventWriter);
     }
 
     @Bean
@@ -68,16 +68,16 @@ public class ApplicationConfig {
             UserRepository userRepository,
             PasswordHasher passwordHasher,
             TokenGenerator tokenGenerator,
-            EventPublisher eventPublisher) {
-        return new AuthenticateUserUseCaseImpl(userRepository, passwordHasher, tokenGenerator, eventPublisher);
+            OutboxEventWriter outboxEventWriter) {
+        return new AuthenticateUserUseCaseImpl(userRepository, passwordHasher, tokenGenerator, outboxEventWriter);
     }
 
     @Bean
     public RegisterUserUseCase registerUserUseCase(
             UserRepository userRepository,
             PasswordHasher passwordHasher,
-            EventPublisher eventPublisher) {
-        return new RegisterUserUseCaseImpl(userRepository, passwordHasher, eventPublisher);
+            OutboxEventWriter outboxEventWriter) {
+        return new RegisterUserUseCaseImpl(userRepository, passwordHasher, outboxEventWriter);
     }
 
     @Bean

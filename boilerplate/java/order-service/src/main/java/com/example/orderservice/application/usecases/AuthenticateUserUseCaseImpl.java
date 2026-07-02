@@ -4,27 +4,27 @@ import com.example.orderservice.application.dtos.LoginCommand;
 import com.example.orderservice.application.dtos.LoginResult;
 import com.example.orderservice.domain.events.UserLoggedIn;
 import com.example.orderservice.domain.models.*;
-import com.example.orderservice.domain.ports.EventPublisher;
 import com.example.orderservice.domain.ports.PasswordHasher;
 import com.example.orderservice.domain.ports.TokenGenerator;
 import com.example.orderservice.domain.ports.UserRepository;
+import com.example.orderservice.infrastructure.persistence.OutboxEventWriter;
 
 public class AuthenticateUserUseCaseImpl implements AuthenticateUserUseCase {
 
     private final UserRepository userRepository;
     private final PasswordHasher passwordHasher;
     private final TokenGenerator tokenGenerator;
-    private final EventPublisher eventPublisher;
+    private final OutboxEventWriter outboxEventWriter;
 
     public AuthenticateUserUseCaseImpl(
             UserRepository userRepository,
             PasswordHasher passwordHasher,
             TokenGenerator tokenGenerator,
-            EventPublisher eventPublisher) {
+            OutboxEventWriter outboxEventWriter) {
         this.userRepository = userRepository;
         this.passwordHasher = passwordHasher;
         this.tokenGenerator = tokenGenerator;
-        this.eventPublisher = eventPublisher;
+        this.outboxEventWriter = outboxEventWriter;
     }
 
     @Override
@@ -49,7 +49,8 @@ public class AuthenticateUserUseCaseImpl implements AuthenticateUserUseCase {
         String accessToken = tokenGenerator.generateAccessToken(user);
         String refreshToken = tokenGenerator.generateRefreshToken(user);
 
-        eventPublisher.publish(new UserLoggedIn(user.getId()));
+        // Write to outbox (ADR-02: Transactional Outbox Pattern)
+        outboxEventWriter.persist("User", user.getId().getValue().toString(), new UserLoggedIn(user.getId()));
 
         return new LoginResult(
             accessToken,

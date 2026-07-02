@@ -3,8 +3,8 @@ package com.example.orderservice.application.usecases;
 import com.example.orderservice.application.dtos.*;
 import com.example.orderservice.domain.events.OrderPlaced;
 import com.example.orderservice.domain.models.*;
-import com.example.orderservice.domain.ports.EventPublisher;
 import com.example.orderservice.domain.services.OrderPlacementService;
+import com.example.orderservice.infrastructure.persistence.OutboxEventWriter;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -14,14 +14,14 @@ import java.util.stream.Collectors;
 public class PlaceOrderUseCaseImpl implements PlaceOrderUseCase {
 
     private final OrderPlacementService orderPlacementService;
-    private final EventPublisher eventPublisher;
+    private final OutboxEventWriter outboxEventWriter;
 
     public PlaceOrderUseCaseImpl(
         OrderPlacementService orderPlacementService,
-        EventPublisher eventPublisher
+        OutboxEventWriter outboxEventWriter
     ) {
         this.orderPlacementService = orderPlacementService;
-        this.eventPublisher = eventPublisher;
+        this.outboxEventWriter = outboxEventWriter;
     }
 
     @Override
@@ -35,7 +35,7 @@ public class PlaceOrderUseCaseImpl implements PlaceOrderUseCase {
         
         Order order = orderPlacementService.placeOrder(customerId, items);
         
-        // Publish domain event
+        // Create domain event
         OrderPlaced.OrderItemEventData[] itemData = order.getItems().stream()
             .map(item -> new OrderPlaced.OrderItemEventData(
                 item.getProductId(),
@@ -51,7 +51,9 @@ public class PlaceOrderUseCaseImpl implements PlaceOrderUseCase {
             List.of(itemData),
             order.getTotalAmount()
         );
-        eventPublisher.publish(event);
+        
+        // Write to outbox (ADR-02: Transactional Outbox Pattern)
+        outboxEventWriter.persist("Order", order.getId().getValue().toString(), event);
         
         return new OrderResult(order.getId().getValue(), order.getStatus().name(), order.getCreatedAt());
     }
