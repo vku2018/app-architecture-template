@@ -44,19 +44,19 @@ Documents in this directory apply regardless of the technology stack (Java, Pyth
 ||| 15 | [agents-python.md](01-standards/15-agents-python.md) | AI Agent guide for Python boilerplate |
 ||| 16 | [agents-reactjs.md](01-standards/16-agents-reactjs.md) | AI Agent guide for ReactJS boilerplate |
 ||| 17 | [agents-quasar.md](01-standards/17-agents-quasar.md) | AI Agent guide for Quasar boilerplate |
-||| 18 | [agent-session-harness.md](01-standards/18-agent-session-harness.md) | Session harness standard |
+||| 18 | [agent-session-harness.md](../04-sops/18-agent-session-harness.md) | Session harness standard |
 ||| 19 | [agent-imperatives.md](01-standards/19-agent-imperatives.md) | AI Agent Imperatives |
 ||| 20 | [frontend-agent-harness.md](01-standards/20-frontend-agent-harness.md) | Frontend Agent Session Harness |
-||| 20 | [workflow-selection.md](01-standards/20-workflow-selection.md) | Workflow Engine Selection Criteria |
+||| 20 | [workflow-selection.md](01-standards/31-workflow-selection.md) | Workflow Engine Selection Criteria |
 ||| 21 | [validation-harness.md](01-standards/21-validation-harness.md) | Validation Harness Standard (7 gates) |
 ||| 22 | [validation-harness-guide.md](01-standards/22-validation-harness-guide.md) | Validation Harness Guide |
 ||| 23 | [database-docker-validation.md](01-standards/23-database-docker-validation.md) | Database & Docker Validation |
 ||| 24 | [complete-testing-harness.md](01-standards/24-complete-testing-harness.md) | Complete Testing Harness Guide |
 ||| 25 | [ai-coding-harness.md](01-standards/25-ai-coding-harness.md) | AI Coding Harness Engineering (6-Gate Validation) |
-||| 26 | [agents-nestjs.md](01-standards/26-agents-nestjs.md) | AI Agent guide for NestJS boilerplate |
-||| **27** | **[prompt-engineering.md](01-standards/27-prompt-engineering.md)** | **Prompt Engineering Standard** |
-||| **28** | **[context-engineering.md](01-standards/28-context-engineering.md)** | **Context Engineering Standard** |
-||| **29** | **[harness-engineering.md](01-standards/29-harness-engineering.md)** | **Harness Engineering Standard** |
+||| 26 | [agents-nestjs.md](01-standards/27-agents-nestjs.md) | AI Agent guide for NestJS boilerplate |
+||| **27** | **[prompt-engineering.md](01-standards/28-prompt-engineering.md)** | **Prompt Engineering Standard** |
+||| **28** | **[context-engineering.md](01-standards/29-context-engineering.md)** | **Context Engineering Standard** |
+||| **29** | **[harness-engineering.md](01-standards/30-harness-engineering.md)** | **Harness Engineering Standard** |
 
 ## 20 — ADRs
 

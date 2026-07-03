@@ -260,5 +260,5 @@ public class SecurityAuditLogger {
 ## 9. Related Documents
 
 - [`09-mdc-logging.md`](./09-mdc-logging.md) — MDC injection patterns (cross-language)
-- [`34-utc-date-standard.md`](./34-utc-date-standard.md) — Timestamps in logs
-- [`35-error-response-standard.md`](./35-error-response-standard.md) — Error response format
+- [`36-utc-date-standard.md`](./36-utc-date-standard.md) — Timestamps in logs
+- [`37-error-response-standard.md`](./37-error-response-standard.md) — Error response format

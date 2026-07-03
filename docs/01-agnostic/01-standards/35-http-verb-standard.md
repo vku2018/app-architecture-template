@@ -70,4 +70,4 @@ Architecture tests (ArchUnit) scan all `@RestController` classes and assert:
 ## 6. Related Documents
 
 - [`06-api-contract.md`](./06-api-contract.md) — API Contract Governance
-- [`35-error-response-standard.md`](./35-error-response-standard.md) — Error response format
+- [`37-error-response-standard.md`](./37-error-response-standard.md) — Error response format

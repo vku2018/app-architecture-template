@@ -117,4 +117,4 @@ Architecture tests assert:
 ## 6. Related Documents
 
 - [`06-api-contract.md`](./06-api-contract.md) — API Contract Governance
-- [`35-error-response-standard.md`](./35-error-response-standard.md) — Error response format (timestamps)
+- [`37-error-response-standard.md`](./37-error-response-standard.md) — Error response format (timestamps)

@@ -196,4 +196,4 @@ Both services implement rate limiting:
 
 - [Clean Architecture Standards](01-agnostic/01-standards/02-architecture.md)
 - [MFA Implementation](04-sops/06-configure-external-service.md)
-- [Batch Job Architecture](01-agnostic/01-standards/batch-job-status-architecture.md)
+- [Batch Job Architecture](01-agnostic/01-standards/47-batch-job-status-architecture.md)

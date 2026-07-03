@@ -92,8 +92,8 @@ Expected test output:
 
 ## References
 
-- [External resource 1](url)
-- [External resource 2](url)
+- External resource 1: `{url}`
+- External resource 2: `{url}`
 
 ---
 

@@ -115,8 +115,8 @@ deprecated_date: YYYY-MM-DD
 
 2. Add banner at top of file:
 ```markdown
-> **⚠️ DEPRECATED** — This document has been superseded by [Standard XX](path).  
-> See [migration guide](path) for details.  
+> **⚠️ DEPRECATED** — This document has been superseded by Standard XX (`path`).
+> See migration guide (`path`) for details.
 > Deprecated: YYYY-MM-DD
 ```
 

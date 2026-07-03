@@ -185,5 +185,5 @@ Architecture tests assert:
 ## 7. Related Documents
 
 - [`06-api-contract.md`](./06-api-contract.md) — API Contract Governance
-- [`34-utc-date-standard.md`](./34-utc-date-standard.md) — Timestamps in error responses
-- [`33-http-verb-standard.md`](./33-http-verb-standard.md) — HTTP verb semantics
+- [`36-utc-date-standard.md`](./36-utc-date-standard.md) — Timestamps in error responses
+- [`35-http-verb-standard.md`](./35-http-verb-standard.md) — HTTP verb semantics

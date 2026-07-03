@@ -10,7 +10,7 @@ status: "active"
 **Standard ID:** 36  
 **Applies to:** All backend+frontend stack combinations  
 **Category:** Type Safety / API Contract  
-**Related Standards:** [06 API Contract](06-api-contract.md), [34 UTC Date](34-utc-date-standard.md), [35 Error Response](35-error-response-standard.md)  
+**Related Standards:** [06 API Contract](06-api-contract.md), [34 UTC Date](36-utc-date-standard.md), [35 Error Response](37-error-response-standard.md)
 
 ---
 

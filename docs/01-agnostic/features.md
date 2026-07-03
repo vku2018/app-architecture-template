@@ -56,7 +56,7 @@ status: "active"
 | **Dual-Version Secret Rotation** | Zero-downtime secret rotation with backward compatibility | [`scripts/rotate-secret.sh`](../../scripts/rotate-secret.sh), [`.github/workflows/secret-rotation.yml`](../../.github/workflows/secret-rotation.yml) |
 | **Architecture Violation Logging** | Automatic logging of bypass attempts and violations | [`scripts/log-architecture-violation.sh`](../../scripts/log-architecture-violation.sh), [`scripts/log-bypass-attempt.sh`](../../scripts/log-bypass-attempt.sh) |
 | **Escalation Checking** | Automated escalation for repeated violations | [`scripts/check-escalation.sh`](../../scripts/check-escalation.sh) |
-| **Security Architecture Review** | Comprehensive security checklist (OWASP, dependency scanning, CVE monitoring) | [`docs/01-agnostic/01-standards/security-architecture-review.md`](01-standards/security-architecture-review.md) |
+| **Security Architecture Review** | Comprehensive security checklist (OWASP, dependency scanning, CVE monitoring) | [`docs/01-agnostic/01-standards/49-security-architecture-review.md`](01-standards/49-security-architecture-review.md) |
 | **Fine-Grained PAT Enforcement** | GitHub token scope validation (Workflows scope required) | [`docs/04-sops/`](../04-sops/00-index.md) |
 
 ---

@@ -296,8 +296,8 @@ export function useAuth() {
 
 ## 7. References
 
-- Standard 08: [`08-secrets.md`](08-secrets.md) — Secret management
-- Standard 35: [`35-error-response-standard.md`](35-error-response-standard.md) — Auth error codes
+- Standard 08: [`08-secrets.md`](../01-standards/08-secrets.md) — Secret management
+- Standard 35: [`37-error-response-standard.md`](../01-standards/37-error-response-standard.md) — Auth error codes
 - OWASP: [Cookie Security](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 - OWASP: [JWT Security](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html)
 

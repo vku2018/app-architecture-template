@@ -10,7 +10,7 @@ status: "active"
 **Standard ID:** 37  
 **Applies to:** All frontend stacks (ReactJS, Quasar) + all backend combinations  
 **Category:** Error Handling / User Experience  
-**Related Standards:** [35 Error Response Format](35-error-response-standard.md), [36 Type Synchronization](36-type-synchronization.md), [32 Logging](32-logging-standards.md)  
+**Related Standards:** [35 Error Response Format](37-error-response-standard.md), [36 Type Synchronization](38-type-synchronization.md), [32 Logging](34-logging-standards.md)
 
 ---
 

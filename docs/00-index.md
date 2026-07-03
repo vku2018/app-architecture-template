@@ -31,7 +31,7 @@ Platform-specific guidance for the Java stack.
 | # | Directory | Purpose |
 |---|-----------|---------|
 | [10](02-java/01-backend/) | **Backend** | Spring Boot, JPA, Domain-Driven Design |
-| [20](02-java/02-frontend/) | **Frontend** | React, Ant Design |
+| [20](../boilerplate/reactjs/) | **Frontend** | React, Ant Design |
 | [30](02-java/03-devops/) | **DevOps** | CI/CD, Docker, Kubernetes |
 | [40](02-java/04-adrs/) | **ADRs** | Stack-specific architectural decisions |
 | [50](02-java/05-guidelines/) | **Guidelines** | Batch processing patterns |
@@ -44,7 +44,7 @@ Platform-specific guidance for the Python stack.
 | # | Directory | Purpose |
 |---|-----------|---------|
 | [10](03-python/01-backend/) | **Backend** | FastAPI, SQLAlchemy, Domain-Driven Design |
-| [20](03-python/02-frontend/) | **Frontend** | Quasar, Vue 3 |
+| [20](../boilerplate/quasar/) | **Frontend** | Quasar, Vue 3 |
 | [30](03-python/03-devops/) | **DevOps** | CI/CD, Docker, Kubernetes |
 | [40](03-python/04-adrs/) | **ADRs** | Stack-specific architectural decisions |
 | [50](03-python/05-guidelines/) | **Guidelines** | Batch processing patterns |
@@ -57,8 +57,8 @@ Platform-specific guidance for the NestJS stack.
 || # | Document | Purpose |
 |---|---|----------|---------|
 || 01 | [`boilerplate/nestjs/AGENTS.md`](../boilerplate/nestjs/AGENTS.md) | NestJS boilerplate agent instructions |
-|| 02 | [`01-agnostic/01-standards/26-agents-nestjs.md`](01-agnostic/01-standards/26-agents-nestjs.md) | NestJS agent standards |
-|| 03 | [`boilerplate/nestjs/PARITY_REPORT.md`](../boilerplate/nestjs/PARITY_REPORT.md) | Cross-stack parity report |
+|| 02 | [`01-agnostic/01-standards/27-agents-nestjs.md`](01-agnostic/01-standards/27-agents-nestjs.md) | NestJS agent standards |
+|| 03 | [`docs/BOILERPLATE_FIDELITY.md`](BOILERPLATE_FIDELITY.md) | Cross-stack parity report |
 
 See [`boilerplate/nestjs/AGENTS.md`](../boilerplate/nestjs/AGENTS.md) for the full NestJS boilerplate guide.
 

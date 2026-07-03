@@ -99,10 +99,10 @@ The PRD (Product Requirements Document) Architecture Audit is a systematic revie
 
 | Document | Purpose | When to Use | Location |
 |----------|---------|-------------|----------|
-| **PRD Audit Checklist** | Systematic review guide | During Step 2 (Deep Dive) | [`prd-audit-checklist.md`](./prd-audit-checklist.md) |
-| **Audit Report Template** | Document findings | During Step 3 (Write Report) | [`prd-audit-report-template.md`](./prd-audit-report-template.md) |
-| **Worked Example** | Learn by example | First-time reviewers | [`prd-audit-example.md`](./prd-audit-example.md) |
-| **Quick Reference** | One-page guide | Keep handy during reviews | [`prd-audit-quick-reference.md`](./prd-audit-quick-reference.md) |
+| **PRD Audit Checklist** | Systematic review guide | During Step 2 (Deep Dive) | [`42-prd-audit-checklist.md`](./42-prd-audit-checklist.md) |
+| **Audit Report Template** | Document findings | During Step 3 (Write Report) | [`46-prd-audit-report-template.md`](./46-prd-audit-report-template.md) |
+| **Worked Example** | Learn by example | First-time reviewers | [`45-prd-audit-example.md`](./45-prd-audit-example.md) |
+| **Quick Reference** | One-page guide | Keep handy during reviews | [`41-prd-audit-quick-reference.md`](./41-prd-audit-quick-reference.md) |
 
 ---
 
@@ -270,14 +270,14 @@ Product Discovery
 ## Training & Onboarding
 
 ### For New Architects
-1. Read [Quick Reference Guide](./prd-audit-quick-reference.md)
-2. Review [Worked Example](./prd-audit-example.md)
+1. Read [Quick Reference Guide](./41-prd-audit-quick-reference.md)
+2. Review [Worked Example](./45-prd-audit-example.md)
 3. Shadow experienced architect on 2-3 reviews
 4. Conduct first review with mentor support
 
 ### For Product Teams
 1. Present process overview in product team meeting
-2. Share [checklist](./prd-audit-checklist.md) as PRD writing guide
+2. Share [checklist](./42-prd-audit-checklist.md) as PRD writing guide
 3. Provide template for common requirements
 4. Schedule office hours for questions
 
@@ -305,7 +305,7 @@ Maintain a running list of:
 | Document | Relationship |
 |----------|--------------|
 | [Clean Architecture Standards](./02-architecture.md) | Architecture principles referenced in audits |
-| [Security Requirements](./security-architecture-review.md) | Security checklist for PRDs |
+| [Security Requirements](./49-security-architecture-review.md) | Security checklist for PRDs |
 | [Review Checklists](./11-review.md) | Code review complements PRD review |
 | [SOPs](../../04-sops/) | Standard procedures often originate from PRDs |
 
@@ -354,9 +354,9 @@ A: Yes, but lighter weight. Use the 5-minute scan and quick reference guide.
 
 ## Get Started
 
-1. **Download the checklist** → [`prd-audit-checklist.md`](./prd-audit-checklist.md)
+1. **Download the checklist** → [`42-prd-audit-checklist.md`](./42-prd-audit-checklist.md)
 2. **Review a sample PRD** → Use your current product roadmap
-3. **Write your first audit report** → Use [`prd-audit-report-template.md`](./prd-audit-report-template.md)
+3. **Write your first audit report** → Use [`46-prd-audit-report-template.md`](./46-prd-audit-report-template.md)
 4. **Share feedback** → Help improve the process
 
 ---

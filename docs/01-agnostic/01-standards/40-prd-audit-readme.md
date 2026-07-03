@@ -120,15 +120,15 @@ This suite provides everything needed to implement a rigorous PRD (Product Requi
 ### For Architects (Reviewers)
 
 **First Time:**
-1. Read [Process Guide](./prd-audit-process.md) — Understand the workflow
-2. Study [Worked Example](./prd-audit-example.md) — See it in action
-3. Review [Quick Reference](./prd-audit-quick-reference.md) — Memorize key points
+1. Read [Process Guide](./43-prd-audit-process.md) — Understand the workflow
+2. Study [Worked Example](./45-prd-audit-example.md) — See it in action
+3. Review [Quick Reference](./41-prd-audit-quick-reference.md) — Memorize key points
 4. Shadow an experienced architect on 1-2 audits
 
 **Ongoing:**
-1. Open [Checklist](./prd-audit-checklist.md) for each PRD
+1. Open [Checklist](./42-prd-audit-checklist.md) for each PRD
 2. Complete checklist, score each section
-3. Fill out [Report Template](./prd-audit-report-template.md)
+3. Fill out [Report Template](./46-prd-audit-report-template.md)
 4. Lead review meeting with Product Owner
 5. Track follow-up actions to completion
 
@@ -137,12 +137,12 @@ This suite provides everything needed to implement a rigorous PRD (Product Requi
 ### For Product Managers (PRD Authors)
 
 **Understanding the Process:**
-1. Read [Process Guide](./prd-audit-process.md) — Know what to expect
-2. Review [Checklist](./prd-audit-checklist.md) — Use as writing guide
-3. Study [Worked Example](./prd-audit-example.md) — See quality bar
+1. Read [Process Guide](./43-prd-audit-process.md) — Know what to expect
+2. Review [Checklist](./42-prd-audit-checklist.md) — Use as writing guide
+3. Study [Worked Example](./45-prd-audit-example.md) — See quality bar
 
 **Before Submitting PRD:**
-1. Self-audit using [Checklist](./prd-audit-checklist.md)
+1. Self-audit using [Checklist](./42-prd-audit-checklist.md)
 2. Ensure all sections score 4+ 
 3. Address red flags proactively
 4. Include acceptance criteria for all features
@@ -152,7 +152,7 @@ This suite provides everything needed to implement a rigorous PRD (Product Requi
 ### For Engineering Leads
 
 **Oversight:**
-1. Review [Process Guide](./prd-audit-process.md) — Understand governance
+1. Review [Process Guide](./43-prd-audit-process.md) — Understand governance
 2. Monitor metrics (approval rate, cycle time)
 3. Participate in escalation when needed
 4. Ensure team capacity for audits
@@ -162,7 +162,7 @@ This suite provides everything needed to implement a rigorous PRD (Product Requi
 ### For Executives / Leadership
 
 **Strategic View:**
-1. skim [Quick Reference](./prd-audit-quick-reference.md) — 5-minute overview
+1. skim [Quick Reference](./41-prd-audit-quick-reference.md) — 5-minute overview
 2. Review quarterly metrics — Process effectiveness
 3. Support escalation decisions — Risk mitigation
 
@@ -292,7 +292,7 @@ The PRD audit process is successful when:
 ## 🔗 Related Resources
 
 - [Clean Architecture Standards](./02-architecture.md)
-- [Security Requirements](./security-architecture-review.md)
+- [Security Requirements](./49-security-architecture-review.md)
 - [Code Review Checklist](./11-review.md)
 - [Standard Operating Procedures](../../04-sops/)
 
@@ -309,10 +309,10 @@ The PRD audit process is successful when:
 
 **New to PRD audits? Start here:**
 
-1. **5 minutes:** Read [Quick Reference](./prd-audit-quick-reference.md)
-2. **15 minutes:** Skim [Process Guide](./prd-audit-process.md)
-3. **30 minutes:** Study [Worked Example](./prd-audit-example.md)
-4. **Ready!** Download [Checklist](./prd-audit-checklist.md) and [Report Template](./prd-audit-report-template.md)
+1. **5 minutes:** Read [Quick Reference](./41-prd-audit-quick-reference.md)
+2. **15 minutes:** Skim [Process Guide](./43-prd-audit-process.md)
+3. **30 minutes:** Study [Worked Example](./45-prd-audit-example.md)
+4. **Ready!** Download [Checklist](./42-prd-audit-checklist.md) and [Report Template](./46-prd-audit-report-template.md)
 
 **Your first audit:**
 1. Get PRD from Product Owner

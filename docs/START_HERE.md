@@ -25,26 +25,26 @@ This repository contains:
 ### For Developers
 | Task | Where to Start |
 |------|---------------|
-| New to the project? | Read [Developer Onboarding](docs/quick-start/01-developer-onboarding.md) |
-| Adding a feature? | Follow [SOP-11: Implement Feature](docs/04-sops/11-implement-feature.md) |
+| New to the project? | Read [Developer Onboarding](quick-start/01-developer-onboarding.md) |
+| Adding a feature? | Follow [SOP-11: Implement Feature](04-sops/11-implement-feature.md) |
 | Need a code template? | Check `boilerplate/` for your stack |
-| Writing tests? | See [Standard 10: Testing](docs/01-agnostic/01-standards/10-testing.md) |
-| Deploying? | Read [Deployment Guidelines](docs/01-agnostic/03-guidelines/01-deployment.md) |
+| Writing tests? | See [Standard 10: Testing](01-agnostic/01-standards/10-testing.md) |
+| Deploying? | Read [Deployment Guidelines](01-agnostic/03-guidelines/01-deployment.md) |
 
 ### For AI Agents
 | Task | Where to Start |
 |------|---------------|
-| General workflow | Read [AGENTS.md](AGENTS.md) in root |
+| General workflow | Read [AGENTS.md](../AGENTS.md) in root |
 | Stack-specific guide | `boilerplate/{stack}/AGENTS.md` |
-| Prompt templates | See [prompts/](prompts/) directory |
-| Validation harness | [Standard 21](docs/01-agnostic/01-standards/21-validation-harness.md) |
+| Prompt templates | See [prompts/](../prompts/) directory |
+| Validation harness | [Standard 21](01-agnostic/01-standards/21-validation-harness.md) |
 
 ### For Architects
 | Task | Where to Start |
 |------|---------------|
-| Audit a project? | [Architecture Audit Handbook](docs/01-agnostic/05-audit/01-architecture.md) |
-| Review decisions? | [ADR Index](docs/01-agnostic/02-adrs/00-adr-index.md) |
-| Update standards? | [Standard Template](docs/01-agnostic/04-templates/02-standard-template.md) |
+| Audit a project? | [Architecture Audit Handbook](01-agnostic/05-audit/01-architecture.md) |
+| Review decisions? | [ADR Index](01-agnostic/02-adrs/00-adr-index.md) |
+| Update standards? | [Standard Template](01-agnostic/04-templates/02-standard-template.md) |
 
 ---
 
@@ -70,24 +70,24 @@ docs/
 ## Common Tasks
 
 ### Adding a Feature
-1. Read [SOP-11](docs/04-sops/11-implement-feature.md) — Implement Feature
+1. Read [SOP-11](04-sops/11-implement-feature.md) — Implement Feature
 2. Use relevant SOPs:
-   - [SOP-01](docs/04-sops/01-add-new-aggregate-root.md) — Add domain entity
-   - [SOP-02](docs/04-sops/02-add-new-rest-endpoint.md) — Add REST endpoint
-   - [SOP-07](docs/04-sops/07-add-new-use-case.md) — Add use case
-3. Follow [Standard 27](docs/01-agnostic/01-standards/27-prompt-engineering.md) if using AI agents
+   - [SOP-01](04-sops/01-add-new-aggregate-root.md) — Add domain entity
+   - [SOP-02](04-sops/02-add-new-rest-endpoint.md) — Add REST endpoint
+   - [SOP-07](04-sops/07-add-new-use-case.md) — Add use case
+3. Follow [Standard 28](01-agnostic/01-standards/28-prompt-engineering.md) if using AI agents
 4. Run validation: `python scripts/doc-lint.py`
 
 ### Deploying a Service
-1. Read [Deployment Guidelines](docs/01-agnostic/03-guidelines/01-deployment.md)
+1. Read [Deployment Guidelines](01-agnostic/03-guidelines/01-deployment.md)
 2. Use boilerplate `docker-compose.yml` as base
 3. Configure environment variables (see `config.py` or `application.yml`)
 4. Run migrations first (handled automatically in Dockerfile)
 
 ### Writing Documentation
 1. Use appropriate template:
-   - [ADR Template](docs/01-agnostic/04-templates/01-adr-template.md)
-   - [Standard Template](docs/01-agnostic/04-templates/02-standard-template.md)
+   - [ADR Template](01-agnostic/04-templates/01-adr-template.md)
+   - [Standard Template](01-agnostic/04-templates/02-standard-template.md)
 2. Add YAML frontmatter (see existing docs for examples)
 3. Run `python scripts/generate-doc-index.py` to update index
 4. Run `python scripts/doc-lint.py` to validate
@@ -114,10 +114,10 @@ How to deploy                  → Deployment guidelines + docker-compose exampl
 
 | File | Purpose |
 |------|---------|
-| [`AGENTS.md`](AGENTS.md) | AI agent workflow and constraints |
-| [`docs/.index.json`](docs/.index.json) | Machine-readable documentation index |
-| [`scripts/doc-lint.py`](scripts/doc-lint.py) | Documentation validator |
-| [`scripts/generate-doc-index.py`](scripts/generate-doc-index.py) | Index generator |
+| [`AGENTS.md`](../AGENTS.md) | AI agent workflow and constraints |
+| [`docs/.index.json`](.index.json) | Machine-readable documentation index |
+| [`scripts/doc-lint.py`](../scripts/doc-lint.py) | Documentation validator |
+| [`scripts/generate-doc-index.py`](../scripts/generate-doc-index.py) | Index generator |
 | `boilerplate/{stack}/` | Production-ready code templates |
 
 ---
@@ -134,8 +134,8 @@ How to deploy                  → Deployment guidelines + docker-compose exampl
 ## Next Steps
 
 1. ✅ Skim this guide (you're done!)
-2. 📖 Read [Developer Onboarding](docs/quick-start/01-developer-onboarding.md) if you're new
-3. 🤖 Read [AGENTS.md](AGENTS.md) if you're an AI agent
+2. 📖 Read [Developer Onboarding](quick-start/01-developer-onboarding.md) if you're new
+3. 🤖 Read [AGENTS.md](../AGENTS.md) if you're an AI agent
 4. 🔨 Start implementing using SOPs and boilerplate
 
 ---

@@ -82,5 +82,5 @@ See [`00-index.md`](00-index.md) for complete list with descriptions.
 
 **Related:**
 - Human navigation: [`docs/AI_NAVIGATION.md`](../AI_NAVIGATION.md)
-- Machine index: [`docs/.index.json`](.index.json)
+- Machine index: [`docs/.index.json`](../.index.json)
 - Standards: [`docs/01-agnostic/01-standards/`](../01-agnostic/01-standards/)

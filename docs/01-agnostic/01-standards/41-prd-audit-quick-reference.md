@@ -55,13 +55,13 @@ If you see ANY of these, **stop and request revision immediately**:
 - Note missing sections
 
 ### Step 2: Apply Checklist (15 min)
-- Use [prd-audit-checklist.md](./prd-audit-checklist.md)
+- Use [prd-audit-checklist.md](./42-prd-audit-checklist.md)
 - Score each section (1-5)
 - Note critical gaps
 - Identify risks
 
 ### Step 3: Write Report (5 min)
-- Use [prd-audit-report-template.md](./prd-audit-report-template.md)
+- Use [prd-audit-report-template.md](./46-prd-audit-report-template.md)
 - Fill executive summary
 - List critical items
 - Set review decision
